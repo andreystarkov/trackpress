@@ -81,7 +81,7 @@ The tools script downloads FFmpeg, FFprobe and yt-dlp for your platform, verifie
 | --- | --- |
 | `npm run lint -- --max-warnings 0` | Check formatting, imports, TypeScript, React hooks and Zustand usage with the CI threshold. |
 | `npm run lint:fix -- src/renderer/app/App.tsx` | Apply ESLint and Prettier fixes to the listed files. Omit paths to target the whole project. |
-| `npm run test:lint` | Test the ESLint configuration and local Zustand rule. |
+| `npm run test:lint` | Check the ESLint configuration, Zustand rule and public exports. |
 | `npm run check` | Run TypeScript and the offline Vitest suites. Put FFmpeg and FFprobe on `PATH` or set `FFMPEG_PATH` and `FFPROBE_PATH`. |
 | `npm run build` | Type-check and build the Electron main process, preload and renderer into `out/`. |
 | `npm run start` | Launch the last production build. |
@@ -104,7 +104,15 @@ Set `METADATA_LIVE=1` to include live provider checks in Vitest and the UI smoke
 | [Library](src/renderer/entities/library) | Zustand track state, selection, batch scope, selectors and state transitions |
 | [Shared UI and services](src/renderer/shared) | Desktop API, translations, task coordination, design tokens and controls |
 
-Each module exposes its public API through `index.ts`. React hooks own interactions and subscriptions. Zustand holds shared client state. TanStack Query caches metadata, deduplicates requests and coordinates mutations. One job at a time owns progress and cancellation.
+Import components and hooks from the feature that owns them.
+
+```ts
+import { DownloadForm, useDownload } from 'feature/intake'
+```
+
+Component folders and hook directories expose their public names through `index.ts`. Each feature re-exports them from its own `index.ts`. Keep these files limited to named re-exports. Inside a feature, use relative imports to avoid cycles.
+
+React hooks own interactions and subscriptions. Zustand holds shared client state. TanStack Query caches metadata, deduplicates requests and coordinates mutations. One job at a time owns progress and cancellation.
 
 The [Emotion theme](src/renderer/shared/theme) defines typography, spacing, colors and motion, including reduced-motion preferences. The UI uses Inter Variable, Lucide icons and polished color utilities. See [AGENTS.md](AGENTS.md) for coding conventions and verification steps.
 
