@@ -10,11 +10,11 @@
 </p>
 
 <p align="center">
-  <strong>Download Trackpress v2.0.2</strong><br>
-  <a href="https://github.com/andreystarkov/trackpress/releases/download/v2.0.2/Trackpress-2.0.2-win-x64.exe">Windows x64</a> ·
-  <a href="https://github.com/andreystarkov/trackpress/releases/download/v2.0.2/Trackpress-2.0.2-linux-x64.AppImage">Linux x64 (AppImage)</a><br>
-  <a href="https://github.com/andreystarkov/trackpress/releases/download/v2.0.2/Trackpress-2.0.2-mac-arm64.dmg">macOS (Apple silicon)</a> ·
-  <a href="https://github.com/andreystarkov/trackpress/releases/download/v2.0.2/Trackpress-2.0.2-mac-x64.dmg">macOS (Intel)</a>
+  <strong>Download Trackpress v2.0.3</strong><br>
+  <a href="https://github.com/andreystarkov/trackpress/releases/download/v2.0.3/Trackpress-2.0.3-win-x64.exe">Windows x64</a> ·
+  <a href="https://github.com/andreystarkov/trackpress/releases/download/v2.0.3/Trackpress-2.0.3-linux-x64.AppImage">Linux x64 (AppImage)</a><br>
+  <a href="https://github.com/andreystarkov/trackpress/releases/download/v2.0.3/Trackpress-2.0.3-mac-arm64.dmg">macOS (Apple silicon)</a> ·
+  <a href="https://github.com/andreystarkov/trackpress/releases/download/v2.0.3/Trackpress-2.0.3-mac-x64.dmg">macOS (Intel)</a>
 </p>
 
 <p align="center">
