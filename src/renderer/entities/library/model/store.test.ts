@@ -26,6 +26,35 @@ describe('track library', () => {
     read().append([fixture('a'), fixture('b', true), fixture('c')])
   })
 
+  it('groups typing and replays edits without losing new tracks or restoring removed ones', () => {
+    const group = Symbol()
+    read().edit(['a', 'b'], { tags: { title: 'X' } }, group)
+    read().edit(['a', 'b'], { tags: { title: 'XY' } }, group)
+    read().append([fixture('d')], 'preserve')
+    read().remove(['a'])
+    read().undo()
+    expect(read().tracks.b.tags.title).toBe('b.flac')
+    expect(read().order).toEqual(['b', 'c', 'd'])
+    expect(read().tracks.a).toBeUndefined()
+    read().redo()
+    expect(read().tracks.b.tags.title).toBe('XY')
+    read().undo()
+    read().edit(['b'], { cover: null })
+    read().redo()
+    expect(read().tracks.b.tags.title).toBe('b.flac')
+    expect(read().tracks.b.cover).toBeNull()
+  })
+
+  it('invalidates outdated files after undo and skips removed edits', () => {
+    read().edit(['a'], { format: 'mp3' })
+    read().finish('a', { id: 'output', name: 'a.mp3' })
+    read().edit(['b'], { cover: null })
+    read().remove(['b'])
+    read().undo()
+    expect(read().tracks.a.format).toBe('flac')
+    expect(selectReady(read())).toEqual([])
+  })
+
   it('keeps ongoing edits, selection and range anchor when a download arrives', () => {
     read().select('c')
     read().select('a', 'toggle')

@@ -1,4 +1,4 @@
-import type { ChangeEvent } from 'react'
+import { useRef, type ChangeEvent } from 'react'
 
 import type { Tags } from '@contracts'
 import { common, useLibrary, useSelection } from '@/entities/library'
@@ -10,6 +10,7 @@ import { buildFields } from '../model/utils'
 
 export function useTagFields() {
   const tracks = useSelection()
+  const session = useRef<symbol | undefined>(undefined)
   const ids = useLibrary((state) => state.selected)
   const edit = useLibrary((state) => state.edit)
   const notify = useTasks((state) => state.notify)
@@ -26,9 +27,13 @@ export function useTagFields() {
     }
   })
 
+  function beginEdit() {
+    session.current = Symbol()
+  }
+
   function change(key: keyof Tags) {
     return (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-      edit(ids, { tags: { [key]: event.target.value } })
+      edit(ids, { tags: { [key]: event.target.value } }, session.current)
       notify(null)
     }
   }
@@ -44,6 +49,7 @@ export function useTagFields() {
 
   return {
     fields,
+    beginEdit,
     cover,
     coverLabel,
     busy,

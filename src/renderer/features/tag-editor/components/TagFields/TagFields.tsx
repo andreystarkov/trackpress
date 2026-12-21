@@ -35,8 +35,9 @@ function CoverPreview({ cover }: { cover: string | null | undefined }) {
 }
 
 export function TagFields() {
-  const { fields, cover, coverLabel, busy, editingLocked, change, clearCover, chooseCover } =
-    useTagFields()
+  const state = useTagFields()
+  const { fields, editingLocked, change, beginEdit } = state
+  const { cover, coverLabel, busy, clearCover, chooseCover } = state
 
   return (
     <Layout>
@@ -71,7 +72,7 @@ export function TagFields() {
           )}
         </Buttons>
       </Artwork>
-      <Fields>
+      <Fields onFocus={beginEdit}>
         {fields.map(({ key, value, placeholder }) => (
           <Label key={key}>
             {t[key]}

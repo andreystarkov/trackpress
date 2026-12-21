@@ -11,12 +11,17 @@ export type LibraryData = {
   anchor?: string
 }
 export type AppendSelection = 'incoming' | 'preserve'
+export type HistoryStep = { group?: symbol; entries: Record<string, Entry> }
 export type Library = LibraryData & {
+  past: HistoryStep[]
+  future: HistoryStep[]
+  undo: () => void
+  redo: () => void
   append: (tracks: Track[], selection?: AppendSelection) => void
   select: (id: string, mode?: SelectionMode) => void
   selectAll: () => void
   remove: (ids: string[]) => void
-  edit: (ids: string[], edit: Edit) => void
+  edit: (ids: string[], edit: Edit, group?: symbol) => void
   beginBatch: () => void
   finish: (id: string, output?: Output, issue?: string) => void
 }

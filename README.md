@@ -79,10 +79,14 @@ You can also download individual SoundCloud tracks you have permission to use. W
 | ⌘/Ctrl + O | Add audio files |
 | ⌘/Ctrl + I | Open import options |
 | ↑ / ↓ | Move through the queue |
+| ⌘/Ctrl + Z | Undo a tag edit, import, cover change, or format change |
+| ⌘/Ctrl + Shift + Z | Redo an action |
 | Shift + click | Select a range |
 | ⌘/Ctrl + click | Toggle an individual track |
 | ⌘/Ctrl + A | Select all tracks in the queue |
 | Delete / Backspace | Open the removal dialog |
+
+Trackpress keeps up to 50 editing actions in memory. Use the toolbar buttons for batch undo and redo. Text fields keep native keyboard undo while focused. Adding or removing files and writing exports stay outside the edit history.
 
 Trackpress follows your system appearance by default. Switch to light or dark mode in the toolbar. The interface uses the first supported language in your system preferences, English or Russian, with English as the fallback.
 

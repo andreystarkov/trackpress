@@ -1,13 +1,44 @@
-import { CloudDownload, Plus } from 'lucide-react'
+import { CloudDownload, Plus, Redo2, Undo2 } from 'lucide-react'
 
 import { t } from '@/shared/i18n'
 import { BrandMark, Button, Modal } from '@/shared/ui'
 import { DownloadForm } from 'feature/intake'
 
 import { choices } from './constants'
-import { useToolbar } from './hooks'
+import { useHistory, useToolbar } from './hooks'
 import { Brand, Group, Header, Line, Mode, Toggle } from './ToolbarStyles'
 import type { ToolbarProps } from './types'
+
+function HistoryControls() {
+  const { undo, redo, canUndo, canRedo } = useHistory()
+
+  return (
+    <>
+      <Button
+        size="sm"
+        variant="ghost"
+        iconOnly
+        title={t.undo}
+        aria-label={t.undo}
+        disabled={!canUndo}
+        onClick={undo}
+      >
+        <Undo2 />
+      </Button>
+      <Button
+        size="sm"
+        variant="ghost"
+        iconOnly
+        title={t.redo}
+        aria-label={t.redo}
+        disabled={!canRedo}
+        onClick={redo}
+      >
+        <Redo2 />
+      </Button>
+    </>
+  )
+}
 
 export function Toolbar(props: ToolbarProps) {
   const { mac, dialog, change, open, close } = useToolbar(props)
@@ -16,7 +47,7 @@ export function Toolbar(props: ToolbarProps) {
     <Header data-mac={mac}>
       <Brand>
         <BrandMark />
-        Preparator
+        Trackpress
       </Brand>
       <Group>
         <Toggle
@@ -39,6 +70,7 @@ export function Toolbar(props: ToolbarProps) {
         {props.loaded && (
           <>
             <Line />
+            <HistoryControls />
             <Button
               size="sm"
               iconOnly

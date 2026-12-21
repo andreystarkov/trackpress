@@ -125,6 +125,17 @@ async function test(app) {
 
   await rows.nth(1).waitFor()
   assert.equal(await title.inputValue(), 'Meditation')
+  const modifier = process.platform === 'darwin' ? 'Meta' : 'Control'
+  await title.fill('First edit')
+  await title.press('End')
+  await page.keyboard.type(' with more text')
+  await rows.first().focus()
+  await page.keyboard.press(`${modifier}+z`)
+  assert.equal(await title.inputValue(), 'Meditation')
+  await page.keyboard.press(`${modifier}+Shift+z`)
+  assert.equal(await title.inputValue(), 'First edit with more text')
+  await press(phrase('Undo', 'Отменить действие'))
+  assert.equal(await title.inputValue(), 'Meditation')
   await comment.fill('Привет\nNotes')
   await rows.nth(1).press('Enter')
   assert.equal(await title.inputValue(), 'Abstracted .72')

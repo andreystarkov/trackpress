@@ -1,21 +1,30 @@
 import { create } from 'zustand'
 
 import { initialLibrary } from './constants'
+import { changeHistory, recordEdit, removeFromLibrary } from './history'
 import type { Library } from './types'
-import { appendTracks, editTracks, finishTrack, selectAllTracks } from './updates'
-import { removeTracks, selection } from './utils'
+import { appendTracks, finishTrack, selectAllTracks } from './updates'
+import { selection } from './utils'
 
 export const useLibrary = create<Library>()((set) => ({
   ...initialLibrary,
+  past: [],
+
+  future: [],
+
+  undo: () => set((state) => changeHistory(state, 'past')),
+
+  redo: () => set((state) => changeHistory(state, 'future')),
+
   append: (tracks, selectionMode) => set((state) => appendTracks(state, tracks, selectionMode)),
 
   select: (id, mode = 'single') => set((state) => selection(state, id, mode)),
 
   selectAll: () => set(selectAllTracks),
 
-  remove: (ids) => set((state) => removeTracks(state, ids)),
+  remove: (ids) => set((state) => removeFromLibrary(state, ids)),
 
-  edit: (ids, changes) => set((state) => editTracks(state, ids, changes)),
+  edit: (ids, changes, group) => set((state) => recordEdit(state, ids, changes, group)),
 
   beginBatch: () => set({ batch: [] }),
 

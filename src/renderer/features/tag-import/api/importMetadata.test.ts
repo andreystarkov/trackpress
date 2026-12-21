@@ -42,6 +42,21 @@ describe('metadata import', () => {
     useLibrary.getState().selectAll()
   })
 
+  it('undoes all matched rows in a single step', async () => {
+    const { undo, redo } = useLibrary.getState()
+    await importMetadata(
+      context,
+      [metadata, { ...metadata, title: 'Second' }],
+      initialFields,
+      vi.fn(),
+    )
+    undo()
+    expect(useLibrary.getState().tracks.one.tags.title).toBe('one')
+    expect(useLibrary.getState().tracks.two.tags.title).toBe('two')
+    redo()
+    expect(useLibrary.getState().tracks.two.tags.title).toBe('Second')
+  })
+
   it('marks only the failed row and keeps its current export while continuing with the next source', async () => {
     const output = { id: 'output', name: 'one.flac' }
     const lookup = vi.fn(() => {

@@ -1,4 +1,6 @@
 export const en = {
+  undo: 'Undo',
+  redo: 'Redo',
   add: 'Add files',
   choose: 'Choose audio files',
   emptyTitle: 'Prepare music for Telegram',
@@ -97,6 +99,8 @@ export const en = {
   addLink: 'Add from SoundCloud',
 }
 export const ru: typeof en = {
+  undo: 'Отменить действие',
+  redo: 'Повторить действие',
   add: 'Добавить',
   choose: 'Выбрать аудиофайлы',
   emptyTitle: 'Музыка для Telegram',

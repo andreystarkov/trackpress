@@ -3,6 +3,7 @@ export {
   StatusLine,
   Toolbar,
   useEditor,
+  useHistory,
   useStatus,
   useToolbar,
   useWorkspace,

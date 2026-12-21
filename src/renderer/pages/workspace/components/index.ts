@@ -1,5 +1,5 @@
 export { Editor, useEditor } from './Editor'
 export { StatusLine, useStatus } from './StatusLine'
-export { Toolbar, useToolbar } from './Toolbar'
+export { Toolbar, useHistory, useToolbar } from './Toolbar'
 export type { ThemeProps, ToolbarProps } from './Toolbar'
 export { useWorkspace, Workspace } from './Workspace'

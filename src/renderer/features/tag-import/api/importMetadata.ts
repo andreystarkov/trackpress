@@ -24,7 +24,7 @@ function applyMetadata(
   ids: string[],
   metadata: RemoteMetadata,
   fields: Fields,
-  notes: Set<string>,
+  batch: { notes: Set<string>; group: symbol },
 ) {
   const { tracks, edit } = useLibrary.getState()
   const active = ids.filter((id) => tracks[id])
@@ -39,8 +39,8 @@ function applyMetadata(
     throw new Error(t.noData)
   }
 
-  edit(active, update)
-  importNotes(metadata, fields, notes)
+  edit(active, update, batch.group)
+  importNotes(metadata, fields, batch.notes)
 
   return active.length
 }
@@ -106,6 +106,7 @@ export async function importMetadata(
 
   const errors: string[] = []
   const notes = new Set<string>()
+  const group = Symbol()
   const isBatch = sources.length > 1
   let applied = 0
 
@@ -129,7 +130,7 @@ export async function importMetadata(
         return
       }
 
-      applied += applyMetadata(row.ids, metadata, fields, notes)
+      applied += applyMetadata(row.ids, metadata, fields, { notes, group })
     } catch (cause) {
       if (cancelled()) {
         return
