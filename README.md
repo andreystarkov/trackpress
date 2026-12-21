@@ -10,13 +10,21 @@
 </p>
 
 <p align="center">
+  <strong>Download Trackpress v2.0.2</strong><br>
+  <a href="https://github.com/andreystarkov/trackpress/releases/download/v2.0.2/Trackpress-2.0.2-win-x64.exe">Windows x64</a> ·
+  <a href="https://github.com/andreystarkov/trackpress/releases/download/v2.0.2/Trackpress-2.0.2-linux-x64.AppImage">Linux x64 (AppImage)</a><br>
+  <a href="https://github.com/andreystarkov/trackpress/releases/download/v2.0.2/Trackpress-2.0.2-mac-arm64.dmg">macOS (Apple silicon)</a> ·
+  <a href="https://github.com/andreystarkov/trackpress/releases/download/v2.0.2/Trackpress-2.0.2-mac-x64.dmg">macOS (Intel)</a>
+</p>
+
+<p align="center">
   <img src="docs/images/telegram-post.webp" width="348" alt="Example Telegram post with seven tracks, each showing its title, artist, duration and matching cover art">
 </p>
 
 <p align="center">
-  <a href="https://github.com/andreystarkov/trackpress/releases">Releases</a> ·
+  <a href="https://github.com/andreystarkov/trackpress/releases/latest">Latest release</a> ·
   <a href="#quick-start">Quick start</a> ·
-  <a href="#run-from-source">Development</a>
+  <a href="#run-from-source">Source</a>
 </p>
 
 **Trackpress** is a batch audio tag editor for macOS, Windows and Linux. Give a whole set the same cover while keeping each track’s title and artist. Preview the result, then drag the finished files into Telegram Desktop.
