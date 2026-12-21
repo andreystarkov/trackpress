@@ -26,6 +26,26 @@ describe('track library', () => {
     read().append([fixture('a'), fixture('b', true), fixture('c')])
   })
 
+  it('keeps ongoing edits, selection and range anchor when a download arrives', () => {
+    read().select('c')
+    read().select('a', 'toggle')
+    read().edit(read().selected, { tags: { title: 'In progress' } })
+    const previous = read()
+    read().append([fixture('d')], 'preserve')
+    expect(read().order).toEqual(['a', 'b', 'c', 'd'])
+    expect(read().selected).toBe(previous.selected)
+    expect(read().anchor).toBe(previous.anchor)
+    expect(read().tracks.c.tags.title).toBe('In progress')
+    expect(read().tracks.d.tags.title).toBe('d.flac')
+  })
+
+  it('selects the first download in an empty queue', () => {
+    read().remove(read().order)
+    read().append([fixture('d')], 'preserve')
+    expect(read().selected).toEqual(['d'])
+    expect(read().anchor).toBe('d')
+  })
+
   it('avoids updates for unknown entries and unchanged tags', () => {
     const state = read()
     state.edit(['unknown', 'a'], { tags: { artist: state.tracks.a.tags.artist } })

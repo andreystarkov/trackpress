@@ -53,7 +53,7 @@ For SoundCloud downloads and imports, Trackpress reads `Artist - Title` and `Ser
 
 Use one source for the whole selection or one per track in queue order. Paste multiple links one per line and check the matches before applying. Comments and fields missing from the source stay unchanged.
 
-You can also download individual SoundCloud tracks you have permission to use. Removing a downloaded track or closing the app clears its temporary audio file.
+You can also download individual SoundCloud tracks you have permission to use. While a download runs, you can select other tracks, edit their tags, clear artwork and change output formats. The downloaded track joins the queue without changing your selection. File operations, imports, exports and additional downloads are disabled until the download finishes. Removing a downloaded track or closing the app clears its temporary audio file.
 
 ### Export quality
 

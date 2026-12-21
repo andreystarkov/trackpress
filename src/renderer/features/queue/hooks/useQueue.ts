@@ -7,7 +7,7 @@ import { useQueueNavigation } from './useQueueNavigation'
 import { useQueueRemoval } from './useQueueRemoval'
 
 export function useQueue() {
-  const busy = useBusy()
+  const editingLocked = useBusy('editing')
   const order = useLibrary((state) => state.order)
   const ids = useLibrary((state) => state.selected)
   const selected = useMemo(() => new Set(ids), [ids])
@@ -17,12 +17,12 @@ export function useQueue() {
     onClick: handleClick,
     onKeyDown: handleKeyDown,
     selectAll,
-  } = useQueueNavigation(order, busy, removal.requestRemoval)
-  const canSelectAll = !busy && selected.size !== order.length
-  const canRemove = !busy && selected.size > 0
+  } = useQueueNavigation(order, editingLocked, removal.requestRemoval)
+  const canSelectAll = !editingLocked && selected.size !== order.length
+  const canRemove = !removal.busy && selected.size > 0
 
   return {
-    busy,
+    editingLocked,
     order,
     selected,
     first: ids[0],

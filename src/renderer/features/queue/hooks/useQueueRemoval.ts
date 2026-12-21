@@ -3,13 +3,19 @@ import { useState } from 'react'
 import { useLibrary } from '@/entities/library'
 import { desktop } from '@/shared/api'
 import { t } from '@/shared/i18n'
-import { useTask } from '@/shared/tasks'
+import { useBusy, useTask } from '@/shared/tasks'
 
 export function useQueueRemoval() {
   const [pending, setPending] = useState<string[]>([])
   const remove = useLibrary((state) => state.remove)
+  const busy = useBusy()
 
-  const requestRemoval = () => setPending(useLibrary.getState().selected)
+  function requestRemoval() {
+    if (!busy) {
+      setPending(useLibrary.getState().selected)
+    }
+  }
+
   const dismiss = () => setPending([])
   const run = useTask(t.remove, async () => {
     await desktop.remove(pending)
@@ -21,6 +27,7 @@ export function useQueueRemoval() {
   }
 
   return {
+    busy,
     pending,
     requestRemoval,
     dismiss,

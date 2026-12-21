@@ -7,7 +7,7 @@ import { removeTracks, selection } from './utils'
 
 export const useLibrary = create<Library>()((set) => ({
   ...initialLibrary,
-  append: (tracks) => set((state) => appendTracks(state, tracks)),
+  append: (tracks, selectionMode) => set((state) => appendTracks(state, tracks, selectionMode)),
 
   select: (id, mode = 'single') => set((state) => selection(state, id, mode)),
 

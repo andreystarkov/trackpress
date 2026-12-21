@@ -11,11 +11,15 @@ export function useDownload(onSubmit?: () => void) {
   const url = link.trim()
   const canSubmit = !isBusy && url.length > 0
 
-  const download = useTask(t.downloading, async (_, url: string) => {
-    const track = await desktop.download(url)
-    useLibrary.getState().append([track])
-    setLink('')
-  })
+  const download = useTask(
+    t.downloading,
+    async (_, url: string) => {
+      const track = await desktop.download(url)
+      useLibrary.getState().append([track], 'preserve')
+      setLink('')
+    },
+    'background',
+  )
 
   function handleChange(event: ChangeEvent<HTMLInputElement>) {
     setLink(event.target.value)

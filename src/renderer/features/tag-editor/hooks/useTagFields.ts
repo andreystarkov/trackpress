@@ -14,6 +14,7 @@ export function useTagFields() {
   const edit = useLibrary((state) => state.edit)
   const notify = useTasks((state) => state.notify)
   const busy = useBusy()
+  const editingLocked = useBusy('editing')
   const cover = common(tracks, (track) => track.cover)
   const coverLabel = cover === null ? t.addCover : t.changeCover
   const fields = buildFields(tracks)
@@ -46,6 +47,7 @@ export function useTagFields() {
     cover,
     coverLabel,
     busy,
+    editingLocked,
     change,
     clearCover,
     chooseCover,

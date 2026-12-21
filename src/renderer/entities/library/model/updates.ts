@@ -1,9 +1,13 @@
 import type { Output, Track } from '@contracts'
 
-import type { Edit, LibraryData } from './types'
+import type { AppendSelection, Edit, LibraryData } from './types'
 import { applyEdit } from './utils'
 
-export function appendTracks(state: LibraryData, items: Track[]) {
+export function appendTracks(
+  state: LibraryData,
+  items: Track[],
+  selection: AppendSelection = 'incoming',
+) {
   const incoming = new Map<string, Track>()
 
   for (const track of items) {
@@ -17,12 +21,13 @@ export function appendTracks(state: LibraryData, items: Track[]) {
   }
 
   const ids = [...incoming.keys()]
+  const preserve = selection === 'preserve' && state.selected.length > 0
 
   return {
     tracks: { ...state.tracks, ...Object.fromEntries(incoming) },
     order: [...state.order, ...ids],
-    selected: [ids[0]],
-    anchor: ids[0],
+    selected: preserve ? state.selected : [ids[0]],
+    anchor: preserve ? state.anchor : ids[0],
   }
 }
 

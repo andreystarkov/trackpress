@@ -185,12 +185,62 @@ async function test(app) {
     assert.equal(await artist.inputValue(), 'Valentina Kovalenko')
   }
 
+  await app.evaluate(({ ipcMain }) => {
+    ipcMain.removeHandler('intake:download')
+    ipcMain.handle(
+      'intake:download',
+      () =>
+        new Promise((resolve) => {
+          globalThis.finishDownload = () =>
+            resolve({
+              ok: true,
+              value: {
+                id: '85743750-919a-4cf5-81e2-de436ff3edbb',
+                name: 'download.mp3',
+                tags: { title: 'Downloaded', artist: 'Guest', comment: '' },
+                duration: 60,
+                codec: 'mp3',
+                format: 'mp3',
+                mp3Only: true,
+                cover: null,
+              },
+            })
+        }),
+    )
+  })
+  await press(phrase('Add from SoundCloud', 'Добавить из SoundCloud'))
+  const link = textbox(phrase('Paste a SoundCloud track link', 'Ссылка на трек SoundCloud'))
+  await link.fill('https://soundcloud.com/artist/track')
+  await link.press('Enter')
+  await page.getByRole('status').waitFor()
+  assert.equal(await title.isEnabled(), true)
+  await rows.nth(1).press('Enter')
+  assert.equal(await rows.nth(1).getAttribute('aria-selected'), 'true')
+  await rows.first().click()
+  assert.equal(await rows.first().getAttribute('aria-selected'), 'true')
+  await press('MP3')
+  assert.equal(await getButton('MP3').getAttribute('aria-pressed'), 'true')
+  assert.equal(await getButton(all).isDisabled(), true)
+  await rows.first().press('Delete')
+  assert.equal(await dialog.count(), 0)
+  await title.fill('Still editing')
+  await app.evaluate(() => globalThis.finishDownload())
+  await rows.nth(2).waitFor()
+  await idle()
+  assert.equal(await title.evaluate((input) => document.activeElement === input), true)
+  await page.keyboard.type(' here')
+  assert.equal(await title.inputValue(), 'Still editing here')
+  await rows.nth(2).press('Enter')
+  assert.equal(await title.inputValue(), 'Downloaded')
+  await rows.first().press('Enter')
+  assert.equal(await title.inputValue(), 'Still editing here')
+
   await press(phrase('Dark', 'Тёмное'))
   assert.equal(await getButton(phrase('Dark', 'Тёмное')).getAttribute('aria-pressed'), 'true')
   await rows.first().press('Enter')
   await press(phrase('Select all', 'Выбрать все'))
   await press(phrase('Remove from queue', 'Убрать из списка'))
-  await press(phrase('Remove (2)', 'Убрать (2)'), dialog)
+  await press(phrase('Remove (3)', 'Убрать (3)'), dialog)
   await getButton(phrase('Choose audio files', 'Выбрать аудиофайлы')).waitFor()
   assert.deepEqual(errors, [])
 }

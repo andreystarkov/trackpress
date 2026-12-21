@@ -10,7 +10,7 @@ import { Count, Footer, Header, Heading, List, Note, Selected, Sidebar } from '.
 export function Queue() {
   const {
     order,
-    busy,
+    editingLocked,
     selected,
     first,
     removal,
@@ -42,7 +42,7 @@ export function Queue() {
         role="listbox"
         aria-label={t.tracks}
         aria-multiselectable
-        aria-disabled={busy}
+        aria-disabled={editingLocked}
         aria-description={t.selectHint}
         onClick={handleClick}
         onKeyDown={handleKeyDown}
@@ -71,15 +71,14 @@ export function Queue() {
           {t.remove}
         </Button>
       </Footer>
-      <RemovalDialog
-        removal={removal}
-        busy={busy}
-      />
+      <RemovalDialog removal={removal} />
     </Sidebar>
   )
 }
 
-function RemovalDialog({ removal, busy }: Pick<ReturnType<typeof useQueue>, 'removal' | 'busy'>) {
+function RemovalDialog({ removal }: Pick<ReturnType<typeof useQueue>, 'removal'>) {
+  const { busy } = removal
+
   if (removal.pending.length === 0) {
     return null
   }

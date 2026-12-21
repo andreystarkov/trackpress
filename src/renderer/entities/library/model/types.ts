@@ -10,8 +10,9 @@ export type LibraryData = {
   selected: string[]
   anchor?: string
 }
+export type AppendSelection = 'incoming' | 'preserve'
 export type Library = LibraryData & {
-  append: (tracks: Track[]) => void
+  append: (tracks: Track[], selection?: AppendSelection) => void
   select: (id: string, mode?: SelectionMode) => void
   selectAll: () => void
   remove: (ids: string[]) => void
