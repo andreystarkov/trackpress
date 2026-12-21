@@ -22,7 +22,7 @@
     "check": "npm run typecheck && npm test",
     "lint": "eslint",
     "lint:fix": "eslint --fix",
-    "test:lint": "node --test eslint/config.test.mjs"
+    "test:lint": "node --test eslint/config.test.mjs eslint/exports.test.mjs"
   },
   "dependencies": {
     "axios": "^1.13.5"
