@@ -15,8 +15,7 @@ export function Queue() {
     first,
     removal,
     listRef,
-    handleClick,
-    handleKeyDown,
+    events,
     selectAll,
     canSelectAll,
     canRemove,
@@ -44,8 +43,7 @@ export function Queue() {
         aria-multiselectable
         aria-disabled={editingLocked}
         aria-description={t.selectHint}
-        onClick={handleClick}
-        onKeyDown={handleKeyDown}
+        {...events}
       >
         {order.map((id, index) => (
           <QueueRow

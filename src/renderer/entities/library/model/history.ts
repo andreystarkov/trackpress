@@ -64,6 +64,35 @@ function restoreEdits(state: Library, entries: Record<string, Entry>) {
   return { update: { tracks }, inverse: { entries: inverse } }
 }
 
+function orderedSelection(state: Library, order: string[]) {
+  const selected = new Set(state.selected)
+
+  return { order, selected: order.filter((id) => selected.has(id)) }
+}
+
+export function moveTracks(state: Library, ids: string[], slot: number) {
+  const moving = new Set(ids)
+  const keep = (id: string) => !moving.has(id)
+  const order = [
+    ...state.order.slice(0, slot).filter(keep),
+    ...state.order.filter((id) => moving.has(id)),
+    ...state.order.slice(slot).filter(keep),
+  ]
+
+  if (order.every((id, index) => id === state.order[index])) {
+    return state
+  }
+
+  return { ...orderedSelection(state, order), ...remember(state.past, { order: state.order }) }
+}
+
+function restoreOrder(state: Library, order: string[]) {
+  const existing = new Set(order)
+  const added = state.order.filter((id) => !existing.has(id))
+
+  return { update: orderedSelection(state, [...order, ...added]), inverse: { order: state.order } }
+}
+
 export function changeHistory(state: Library, from: 'past' | 'future') {
   const step = state[from].at(-1)
 
@@ -71,7 +100,8 @@ export function changeHistory(state: Library, from: 'past' | 'future') {
     return state
   }
 
-  const { update, inverse } = restoreEdits(state, step.entries)
+  const { update, inverse } =
+    'order' in step ? restoreOrder(state, step.order) : restoreEdits(state, step.entries)
   const remaining = state[from].slice(0, -1)
 
   if (from === 'past') {
@@ -81,10 +111,22 @@ export function changeHistory(state: Library, from: 'past' | 'future') {
   return { ...update, past: [...state.past, inverse], future: remaining }
 }
 
-function prune(steps: HistoryStep[], removed: Set<string>) {
+function prune(steps: HistoryStep[], removed: Set<string>, current: string[]) {
   const kept: HistoryStep[] = []
+  let orderAfter = current
 
-  for (const step of steps) {
+  for (const step of steps.toReversed()) {
+    if ('order' in step) {
+      const order = step.order.filter((id) => !removed.has(id))
+
+      if (order.some((id, index) => id !== orderAfter[index])) {
+        kept.push({ order })
+      }
+
+      orderAfter = order
+      continue
+    }
+
     const entries = Object.entries(step.entries).filter(([id]) => !removed.has(id))
 
     if (entries.length) {
@@ -92,7 +134,7 @@ function prune(steps: HistoryStep[], removed: Set<string>) {
     }
   }
 
-  return kept
+  return kept.reverse()
 }
 
 export function removeFromLibrary(state: Library, ids: string[]) {
@@ -104,5 +146,9 @@ export function removeFromLibrary(state: Library, ids: string[]) {
 
   const removed = new Set(ids)
 
-  return { ...next, past: prune(state.past, removed), future: prune(state.future, removed) }
+  return {
+    ...next,
+    past: prune(state.past, removed, next.order),
+    future: prune(state.future, removed, next.order),
+  }
 }

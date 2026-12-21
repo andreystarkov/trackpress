@@ -87,7 +87,7 @@ export const en = {
   clear: 'Clear',
   noEdits: 'Current tags are unchanged.',
   more: 'Details',
-  selectHint: 'Use Shift to select a range',
+  selectHint: 'Shift selects a range. Drag or use Ctrl or Command with arrow keys to reorder.',
   fileIssue: 'Check track',
   source: 'Source',
   audio: 'Audio',
@@ -189,7 +189,8 @@ export const ru: typeof en = {
   clear: 'Очистить',
   noEdits: 'Текущие теги сохранены.',
   more: 'Подробнее',
-  selectHint: 'Выделяйте диапазон с Shift',
+  selectHint:
+    'Shift выделяет диапазон. Перетаскивайте треки или используйте Ctrl или ⌘ со стрелками.',
   fileIssue: 'Проверьте трек',
   source: 'Источник',
   audio: 'Аудио',

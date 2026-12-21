@@ -1,4 +1,5 @@
 export { useQueue } from './useQueue'
 export { useQueueNavigation } from './useQueueNavigation'
 export { useQueueRemoval } from './useQueueRemoval'
+export { useQueueReorder } from './useQueueReorder'
 export { useQueueRow } from './useQueueRow'

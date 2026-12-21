@@ -2,6 +2,7 @@ import { useEffect, useRef, type KeyboardEvent, type MouseEvent } from 'react'
 
 import { useLibrary } from '@/entities/library'
 
+import { moveShortcut } from '../model/reorder'
 import { navigate, selectionMode } from '../model/utils'
 
 function isSelectAll(event: KeyboardEvent) {
@@ -69,6 +70,10 @@ export function useQueueNavigation(order: string[], busy: boolean, requestRemova
       return
     }
 
+    if (moveShortcut(event, id)) {
+      return
+    }
+
     if (isSelectAll(event)) {
       event.preventDefault()
       selectAll()
@@ -76,7 +81,7 @@ export function useQueueNavigation(order: string[], busy: boolean, requestRemova
       return
     }
 
-    if (event.key === 'Delete' || event.key === 'Backspace') {
+    if (['Delete', 'Backspace'].includes(event.key)) {
       handleShortcut(event, requestRemoval)
 
       return

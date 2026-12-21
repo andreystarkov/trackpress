@@ -1,7 +1,7 @@
 import { create } from 'zustand'
 
 import { initialLibrary } from './constants'
-import { changeHistory, recordEdit, removeFromLibrary } from './history'
+import { changeHistory, moveTracks, recordEdit, removeFromLibrary } from './history'
 import type { Library } from './types'
 import { appendTracks, finishTrack, selectAllTracks } from './updates'
 import { selection } from './utils'
@@ -21,6 +21,8 @@ export const useLibrary = create<Library>()((set) => ({
   select: (id, mode = 'single') => set((state) => selection(state, id, mode)),
 
   selectAll: () => set(selectAllTracks),
+
+  move: (ids, slot) => set((state) => moveTracks(state, ids, slot)),
 
   remove: (ids) => set((state) => removeFromLibrary(state, ids)),
 

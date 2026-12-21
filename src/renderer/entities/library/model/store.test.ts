@@ -87,6 +87,48 @@ describe('track library', () => {
     expect(read().tracks.c).toBe(state.tracks.c)
   })
 
+  it('moves a group in queue order and keeps exported files in sync across undo', () => {
+    const first = { id: 'out-a', name: 'a.flac' }
+    const second = { id: 'out-b', name: 'b.mp3' }
+    read().finish('a', first)
+    read().finish('b', second)
+    read().select('c', 'toggle')
+    read().move(['c', 'a'], 3)
+    expect(read().order).toEqual(['b', 'a', 'c'])
+    expect(read().selected).toEqual(['a', 'c'])
+    expect(read().anchor).toBe('c')
+    expect(selectReady(read())).toEqual([second, first])
+    read().append([fixture('d')], 'preserve')
+    read().undo()
+    expect(read().order).toEqual(['a', 'b', 'c', 'd'])
+    expect(selectReady(read())).toEqual([first, second])
+    read().redo()
+    expect(read().order).toEqual(['b', 'a', 'c', 'd'])
+  })
+
+  it('skips empty moves and preserves membership after removing tracks', () => {
+    const previous = read()
+    read().move(['a'], 1)
+    read().move(['unknown'], 2)
+    expect(read()).toBe(previous)
+    read().selectAll()
+    read().move(['c'], 0)
+    expect(read().selected).toEqual(['c', 'a', 'b'])
+    read().remove(['a'])
+    read().undo()
+    expect(read().order).toEqual(['b', 'c'])
+    expect(read().selected).toEqual(['b', 'c'])
+  })
+
+  it('skips an obsolete reorder when the moved track was removed', () => {
+    read().edit(['a'], { cover: null })
+    read().move(['b'], 0)
+    read().remove(['b'])
+    read().undo()
+    expect(read().tracks.a.cover).toBe('image')
+    expect(read().order).toEqual(['a', 'c'])
+  })
+
   it('deduplicates items in the same import and in later imports', () => {
     read().append([fixture('a'), fixture('d'), fixture('d')])
     expect(read().order).toEqual(['a', 'b', 'c', 'd'])

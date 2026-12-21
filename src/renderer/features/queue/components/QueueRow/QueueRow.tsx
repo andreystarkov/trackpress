@@ -1,5 +1,7 @@
 import { memo } from 'react'
-import { Check, CircleAlert, CircleCheck, Music2, TriangleAlert } from 'lucide-react'
+import { Check, CircleAlert, CircleCheck, GripVertical, Music2, TriangleAlert } from 'lucide-react'
+
+import { t } from '@/shared/i18n'
 
 import { useQueueRow } from '../../hooks'
 import {
@@ -27,13 +29,15 @@ export const QueueRow = memo(function QueueRow({ id, index, selected, focusable 
       aria-label={label}
       tabIndex={tabIndex}
       data-track={id}
-      title={name}
+      draggable
+      title={`${name}\n${t.selectHint}`}
     >
       <Toggle
         data-toggle
         aria-hidden
       >
         <span>{index + 1}</span>
+        <GripVertical />
         <Checkbox>{selected && <Check />}</Checkbox>
       </Toggle>
       <Cover aria-hidden>

@@ -5,6 +5,7 @@ import { useBusy } from '@/shared/tasks'
 
 import { useQueueNavigation } from './useQueueNavigation'
 import { useQueueRemoval } from './useQueueRemoval'
+import { useQueueReorder } from './useQueueReorder'
 
 export function useQueue() {
   const editingLocked = useBusy('editing')
@@ -12,6 +13,7 @@ export function useQueue() {
   const ids = useLibrary((state) => state.selected)
   const selected = useMemo(() => new Set(ids), [ids])
   const removal = useQueueRemoval()
+  const drag = useQueueReorder(editingLocked)
   const {
     list: listRef,
     onClick: handleClick,
@@ -28,8 +30,7 @@ export function useQueue() {
     first: ids[0],
     removal,
     listRef,
-    handleClick,
-    handleKeyDown,
+    events: { ...drag, onClick: handleClick, onKeyDown: handleKeyDown },
     selectAll,
     canSelectAll,
     canRemove,

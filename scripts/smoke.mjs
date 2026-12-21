@@ -66,6 +66,30 @@ async function generate() {
   ])
 }
 
+async function moveSecondTrackToTop(rows) {
+  const marker = await rows.evaluateAll(([first, second]) => {
+    const { DataTransfer, DragEvent } = first.ownerDocument.defaultView
+    const dataTransfer = new DataTransfer()
+    const { left, top } = first.getBoundingClientRect()
+    const options = {
+      bubbles: true,
+      cancelable: true,
+      dataTransfer,
+      clientX: left + 60,
+      clientY: top + 6,
+    }
+    second.dispatchEvent(new DragEvent('dragstart', options))
+    first.dispatchEvent(new DragEvent('dragover', options))
+    const insertion = first.dataset.insert
+    first.dispatchEvent(new DragEvent('drop', options))
+    second.dispatchEvent(new DragEvent('dragend', options))
+
+    return insertion
+  })
+  assert.equal(marker, 'before')
+  assert.equal(await rows.first().getAttribute('data-insert'), null)
+}
+
 async function test(app) {
   const page = await app.firstWindow()
   page.setDefaultTimeout(15000)
@@ -136,6 +160,12 @@ async function test(app) {
   assert.equal(await title.inputValue(), 'First edit with more text')
   await press(phrase('Undo', 'Отменить действие'))
   assert.equal(await title.inputValue(), 'Meditation')
+  await rows.first().press(`${modifier}+ArrowDown`)
+  assert.match(await rows.nth(1).innerText(), /Meditation/)
+  assert.equal(await rows.nth(1).evaluate((row) => row === document.activeElement), true)
+  await moveSecondTrackToTop(rows)
+  await rows.first().filter({ hasText: 'Meditation' }).waitFor()
+  assert.match(await rows.first().innerText(), /Meditation/)
   await comment.fill('Привет\nNotes')
   await rows.nth(1).press('Enter')
   assert.equal(await title.inputValue(), 'Abstracted .72')

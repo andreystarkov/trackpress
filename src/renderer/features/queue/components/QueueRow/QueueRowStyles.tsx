@@ -8,7 +8,13 @@ export const Row = styled.li`
     ${({ theme }) => theme.space(10)} ${({ theme }) => theme.space(6)};
   border-radius: ${({ theme }) => theme.radius.md};
   outline-offset: ${({ theme }) => theme.space(-2)};
-  cursor: pointer;
+  cursor: grab;
+  &[data-insert='before'] {
+    box-shadow: 0 -2px 0 ${({ theme }) => theme.colors.accent};
+  }
+  &[data-insert='after'] {
+    box-shadow: 0 2px 0 ${({ theme }) => theme.colors.accent};
+  }
   transition: background-color ${({ theme }) => theme.motion.fast}
     ${({ theme }) => theme.motion.ease};
 
@@ -26,6 +32,22 @@ export const Row = styled.li`
 `
 
 export const Toggle = styled.span`
+  position: relative;
+  > svg {
+    display: none;
+    position: absolute;
+    top: 0;
+    height: ${({ theme }) => theme.size(16)};
+    color: ${({ theme }) => theme.colors.secondary};
+  }
+  [aria-disabled='false'] > li:hover & {
+    > span:first-child {
+      visibility: hidden;
+    }
+    > svg {
+      display: block;
+    }
+  }
   display: flex;
   flex-direction: column;
   align-items: center;
