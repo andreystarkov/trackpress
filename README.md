@@ -1,69 +1,86 @@
-<p align="center">
-  <img src="build/icons/icon.svg" width="88" height="88" alt="">
-</p>
-
-<h1 align="center">Trackpress</h1>
-
-<p align="center">
-  Edit music tags and artwork in batches, then drag the finished tracks into Telegram Desktop.
-</p>
+<h1 align="center">
+  <img src="build/icons/icon.svg" width="120" height="120" alt="">
+  <br>
+  Trackpress
+</h1>
 
 <p align="center">
-  <a href="#prepare-your-first-batch">Quick start</a> ·
-  <a href="#run-from-source">Run from source</a> ·
-  <a href="#desktop-builds">Desktop builds</a> ·
-  <a href="https://github.com/andreystarkov/trackpress/actions/workflows/build.yml">Build status</a>
+  <strong>Make your Telegram audio posts look&nbsp;like&nbsp;this.</strong><br>
+  Even with FLAC files. Minus&nbsp;the&nbsp;pain&nbsp;and&nbsp;suffering.
 </p>
 
-Trackpress runs on macOS, Windows and Linux. You can give a whole album the same cover and artist while keeping each track’s title. Preview the first selected track, then export new MP3 or FLAC files. Your originals stay untouched.
+<p align="center">
+  <img src="docs/images/telegram-post.webp" width="348" alt="Example Telegram post with seven tracks, each showing its title, artist, duration and matching cover art">
+</p>
 
-Local editing works offline. Trackpress never uploads your source audio or sends messages. You decide what to share in Telegram.
+<p align="center">
+  <a href="https://github.com/andreystarkov/trackpress/releases">Releases</a> ·
+  <a href="#quick-start">Quick start</a> ·
+  <a href="#run-from-source">Development</a>
+</p>
 
-## Prepare your first batch
+**Trackpress** is a batch audio tag editor for macOS, Windows and Linux. Give a whole set the same cover while keeping each track’s title and artist. Preview the result, then drag the finished files into Telegram Desktop.
 
-1. **Add tracks.** Drop files into the window or press **Ctrl/Cmd + O**. Trackpress accepts MP3, FLAC, WAV, AIFF, M4A, Ogg, Opus and [other audio formats](src/contracts/constants.ts). You can also paste a SoundCloud track URL if you have permission to download it.
-2. **Select and edit.** Use checkboxes, **Ctrl/Cmd** or **Shift** to select tracks. Edit **Title**, **Artist** or **Comment** and drop in a cover image. Fields marked **Different values** keep each track’s original value until you edit them.
-3. **Check the preview.** Each track needs a title, artist and cover. Trackpress can fill missing tags from filenames like `Artist - Title.wav`. The preview approximates how Telegram will display the track.
-4. **Export.** Choose MP3 or FLAC, then export the selection or the whole queue. Trackpress checks each file with FFprobe and adds a suffix if the destination name already exists.
-5. **Share.** Drag **Ready to send** into Telegram Desktop and send the files as music. The handle includes only successful exports from the latest batch. Use **Show in folder** to find them on disk.
+**Edit FLAC tags and artwork without re-encoding the audio.** Trackpress works offline with local files, leaves your originals untouched and never uploads your source audio.
 
-**Export before closing the window.** The queue and pending edits live in memory. Cancelling an export keeps completed files on disk. Removing a downloaded track or closing the app clears its temporary audio file.
+## Quick start
+
+1. **Add your tracks.** Drop files into the window or press **⌘ + O** on macOS or **Ctrl + O** on Windows and Linux. Trackpress reads FLAC, MP3, WAV, AIFF, M4A, Ogg, Opus and [other formats](src/contracts/constants.ts).
+2. **Select the batch.** Click **Select all** or check individual tracks. Drop a cover onto the selection. Leave fields marked **Different values** alone to keep each track’s own tags.
+3. **Check the preview.** Each track needs a title, artist and cover. Trackpress can fill missing tags from filenames like `Artist - Title.wav`. **In Telegram** shows how the first selected track might look in a chat.
+4. **Export copies.** Choose **FLAC** or **MP3**, then export the selection or the whole queue. Trackpress verifies each file and adds a suffix if the name is already taken.
+5. **Post to Telegram.** Drag **Ready to send** into a Telegram Desktop chat or channel and send the files as music. The handle includes successful exports from the latest batch. Click it to find the files on disk. Trackpress never sends messages for you.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/editor-dark.png">
+  <img src="docs/images/editor-light.png" alt="Trackpress editing seven FLAC tracks together. The titles differ, the artist and cover are shared, and all seven files are ready to send.">
+</picture>
+
+> **Export before closing.** The queue and pending edits live in memory. Cancelling an export keeps completed files on disk.
 
 ### Import tags and artwork
 
-Paste a SoundCloud or Bandcamp link below the preview and press **Enter**. To choose which fields to replace, open **Import options** with **Ctrl/Cmd + I**.
+Paste a SoundCloud or Bandcamp link below the preview and press **Enter**. To pick specific fields or match a list of sources to your tracks, open **Import options**.
 
-| Source | What Trackpress applies |
+| Source | What you can import |
 | --- | --- |
-| SoundCloud or Bandcamp track | Available title, artist and artwork |
-| SoundCloud playlist | Artwork only |
-| Multi-track Bandcamp album | Artist and artwork, preserving individual titles |
-| Local audio files | Selected fields from the source files |
+| SoundCloud or Bandcamp track | Title, artist and cover |
+| SoundCloud playlist | Cover only |
+| Bandcamp album with multiple tracks | Artist and cover, keeping individual titles |
+| Local audio files | Selected tags and covers from the source files |
 
-Use one source for the entire selection or supply one per track in queue order. Paste multiple links one per line and check the mapping before applying. Imports preserve comments and any fields missing from the source.
+Use one source for the whole selection or one per track in queue order. Paste multiple links one per line and check the matches before applying. Comments and fields missing from the source stay unchanged.
+
+You can also download individual SoundCloud tracks you have permission to use. Removing a downloaded track or closing the app clears its temporary audio file.
 
 ### Export quality
 
-- **MP3** — Original MP3 audio stays in MP3 and is copied without re-encoding, even in a mixed selection. Other audio converted to MP3 uses 320 kbps, 44.1 kHz stereo.
-- **FLAC** — Matching FLAC streams are copied. Conversion preserves the decoded audio, including any loss of quality from earlier encoding.
-- **Artwork** — Trackpress crops the front cover to a 320 × 320 JPEG and embeds it in ID3v2.3 or FLAC metadata. It also removes trailing audio extensions from artist and title tags.
+| Output | What happens to your files |
+| --- | --- |
+| FLAC | Existing FLAC audio is copied. Other formats are encoded losslessly from the decoded audio. Converting a lossy source cannot restore lost detail. |
+| MP3 | Existing MP3s always stay MP3, even in a mixed FLAC batch. Their audio is copied. New MP3 encodes use 320 kbps, 44.1 kHz stereo. |
+| Cover and tags | Trackpress crops the cover to a 320 × 320 JPEG, embeds it in ID3v2.3 or FLAC metadata and removes trailing audio extensions from titles and artist names. |
 
-### Keyboard shortcuts
+<details>
+<summary><strong>Keyboard shortcuts and preferences</strong></summary>
 
 | Shortcut | Action |
 | --- | --- |
-| Ctrl/Cmd + O | Add audio files |
-| Ctrl/Cmd + I | Open import options |
+| ⌘/Ctrl + O | Add audio files |
+| ⌘/Ctrl + I | Open import options |
 | ↑ / ↓ | Move through the queue |
 | Shift + click | Select a range |
-| Ctrl/Cmd + A | Select all tracks in the queue |
+| ⌘/Ctrl + click | Toggle an individual track |
+| ⌘/Ctrl + A | Select all tracks in the queue |
 | Delete / Backspace | Open the removal dialog |
 
-Trackpress follows your system appearance by default. You can also choose a light or dark theme. The interface uses the first supported language in your system preferences, English or Russian, with English as the fallback.
+Trackpress follows your system appearance by default. Switch to light or dark mode in the toolbar. The interface uses the first supported language in your system preferences, English or Russian, with English as the fallback.
+
+</details>
 
 ## Run from source
 
-Use Node.js 22.22 and npm 11.
+Use Node.js 22.22 and npm 11 to match CI.
 
 ```sh
 git clone https://github.com/andreystarkov/trackpress.git
@@ -73,24 +90,28 @@ npm run tools
 npm run dev
 ```
 
-The tools script downloads FFmpeg, FFprobe and yt-dlp for your platform, verifies their pinned SHA-256 digests and stores them in `vendor/<os>-<arch>`. Development can also find missing tools on `PATH`. Packaged builds use the bundled executables. Electron downloads its runtime on first use.
+The [tools script](scripts/prepare-tools.mjs) downloads FFmpeg, FFprobe and yt-dlp, checks their pinned SHA-256 digests and stores them in `vendor/<os>-<arch>`. Development can fall back to `PATH`. Packaged apps use the bundled executables. Electron downloads its runtime on first use.
 
-### Development and tests
+<details>
+<summary><strong>Development and tests</strong></summary>
 
 | Command | Purpose |
 | --- | --- |
-| `npm run lint -- --max-warnings 0` | Check formatting, imports, TypeScript, React hooks and Zustand usage with the CI threshold. |
-| `npm run lint:fix -- src/renderer/app/App.tsx` | Apply ESLint and Prettier fixes to the listed files. Omit paths to target the whole project. |
+| `npm run lint -- --max-warnings 0` | Lint the project with the CI threshold. |
+| `npm run lint:fix -- src/renderer/app/App.tsx` | Apply ESLint and Prettier fixes to specific files. |
 | `npm run test:lint` | Check the ESLint configuration, Zustand rule and public exports. |
-| `npm run check` | Run TypeScript and the offline Vitest suites. Put FFmpeg and FFprobe on `PATH` or set `FFMPEG_PATH` and `FFPROBE_PATH`. |
-| `npm run build` | Type-check and build the Electron main process, preload and renderer into `out/`. |
+| `npm run check` | Run TypeScript and offline Vitest suites. Provide FFmpeg and FFprobe on `PATH` or set `FFMPEG_PATH` and `FFPROBE_PATH`. |
+| `npm run build` | Type-check and build the main process, preload and renderer into `out/`. |
 | `npm run start` | Launch the last production build. |
-| `npm run smoke` | Exercise file drops, editing, import, validation, export and drag behavior with generated audio in a temporary Electron profile. Run `tools` and `build` first. |
-| `node scripts/check-package.mjs .` | Import a WAV, export both formats and read them back. Replace `.` with an executable or macOS app path to test a packaged build. |
+| `npm run smoke` | Test file drops, editing, import, validation, export and dragging in a temporary Electron profile. Run `tools` and `build` first. |
+| `node scripts/check-package.mjs .` | Export a WAV to both formats and read the files back. Replace `.` with an executable or macOS app path to test a packaged build. |
 
-Set `METADATA_LIVE=1` to include live provider checks in Vitest and the UI smoke test. Set `METADATA_DOWNLOAD_URL` to a short, accessible SoundCloud track to exercise downloads in Vitest. These checks depend on provider availability.
+Set `METADATA_LIVE=1` for live provider checks in Vitest and the UI smoke test. Set `METADATA_DOWNLOAD_URL` to a short, accessible SoundCloud track to exercise downloads in Vitest.
 
-### Architecture
+</details>
+
+<details>
+<summary><strong>Architecture and conventions</strong></summary>
 
 | Module | Responsibility |
 | --- | --- |
@@ -116,23 +137,26 @@ React hooks own interactions and subscriptions. Zustand holds shared client stat
 
 The [Emotion theme](src/renderer/shared/theme) defines typography, spacing, colors and motion, including reduced-motion preferences. The UI uses Inter Variable, Lucide icons and polished color utilities. See [AGENTS.md](AGENTS.md) for coding conventions and verification steps.
 
+</details>
+
 ## Desktop builds
 
 Run `npm run package:dir` for an unpacked app or `npm run package` for distributable files in `release/`. Neither command publishes a release.
 
 | Platform | Output |
 | --- | --- |
-| macOS, Apple Silicon and Intel | App bundle, DMG and ZIP |
+| macOS, Apple silicon and Intel | App bundle, DMG and ZIP |
 | Windows x64 | NSIS installer |
 | Linux x64 | AppImage and tar.gz |
 
-The [build workflow](.github/workflows/build.yml) runs lint and tests, builds on native runners, verifies an audio round trip in the packaged app and uploads build artifacts. Published installers and checksums are available on [GitHub Releases](https://github.com/andreystarkov/trackpress/releases).
+The [build workflow](.github/workflows/build.yml) uses the [packaging workflow](.github/workflows/package.yml) to lint, test and build on native runners. It verifies an audio round trip in each packaged app before uploading the artifacts. [Check build status](https://github.com/andreystarkov/trackpress/actions/workflows/build.yml).
 
 For cross-platform packaging, download the target tools first. For example, run `npm run tools -- win32 x64` before `./node_modules/.bin/electron-builder --win nsis zip --x64 --publish never`. Verify each build on its target platform. The tool manifest also includes Linux ARM64.
 
 macOS builds use ad hoc signing. Windows builds are unsigned. The FFmpeg license and build README for each target ship alongside the executables. Review the licenses and source distribution obligations for the bundled tools, fonts and dependencies before redistribution.
 
-### Cut a release
+<details>
+<summary><strong>Cut a release</strong></summary>
 
 Run one command on a clean `main` that includes the latest `origin/main`. Review local commits first. The command updates both package files, commits the version, creates an annotated tag and pushes **all pending main commits and the tag** atomically.
 
@@ -148,3 +172,5 @@ Follow [Release Trackpress](https://github.com/andreystarkov/trackpress/actions/
 If the push fails, inspect the local commit and tag before retrying the same push. Run `npm run test:release` to test the release commands against temporary local repositories.
 
 On failure, rerun the workflow for the same tag. It can replace files on an existing draft. For a fix after publication, cut a new version.
+
+</details>
