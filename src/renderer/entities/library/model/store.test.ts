@@ -1,0 +1,98 @@
+import { beforeEach, describe, expect, it } from 'vitest'
+
+import type { Track } from '@contracts'
+
+import { selectActive, selectReady } from './selectors'
+import { useLibrary } from './store'
+import { common, duration, missing, trackName } from './utils'
+
+function fixture(id: string, mp3Only = false): Track {
+  return {
+    id,
+    name: `${id}.wav`,
+    tags: { artist: 'Artist.mp3', title: `${id}.flac`, comment: `note ${id}` },
+    duration: 3859,
+    mp3Only,
+    codec: mp3Only ? 'mp3' : 'pcm_s16le',
+    format: mp3Only ? 'mp3' : 'flac',
+    cover: 'image',
+  }
+}
+
+describe('track library', () => {
+  const read = useLibrary.getState
+  beforeEach(() => {
+    useLibrary.setState(useLibrary.getInitialState(), true)
+    read().append([fixture('a'), fixture('b', true), fixture('c')])
+  })
+
+  it('avoids updates for unknown entries and unchanged tags', () => {
+    const state = read()
+    state.edit(['unknown', 'a'], { tags: { artist: state.tracks.a.tags.artist } })
+    state.finish('unknown')
+    state.remove(['unknown'])
+    state.append([])
+    expect(read()).toBe(state)
+    state.edit(['a'], { tags: { title: 'Updated' } })
+    expect(read().tracks.a).not.toBe(state.tracks.a)
+    expect(read().tracks.c).toBe(state.tracks.c)
+  })
+
+  it('deduplicates items in the same import and in later imports', () => {
+    read().append([fixture('a'), fixture('d'), fixture('d')])
+    expect(read().order).toEqual(['a', 'b', 'c', 'd'])
+    const original = read()
+    read().append([fixture('d')])
+    expect(read()).toBe(original)
+  })
+
+  it('preserves queue order, range anchor and selection on removal', () => {
+    read().select('c')
+    read().select('a', 'toggle')
+    expect(read().selected).toEqual(['a', 'c'])
+    read().select('b', 'range')
+    expect(read().selected).toEqual(['a', 'b'])
+    read().remove(['a', 'b'])
+    expect(read().selected).toEqual(['c'])
+    read().remove(['c'])
+    expect(read().selected).toEqual([])
+  })
+
+  it('keeps individual titles and comments while editing a common field', () => {
+    read().selectAll()
+    const active = selectActive(read())
+    expect(common(active, (track) => track.tags.title)).toBeUndefined()
+    expect(common(active, (track) => track.tags.artist)).toBe('Artist.mp3')
+    read().edit(read().selected, { tags: { artist: 'Guest' } })
+    expect(read().tracks.b.tags).toEqual({ title: 'b.flac', artist: 'Guest', comment: 'note b' })
+  })
+
+  it('enforces MP3-only input in a mixed selection', () => {
+    read().edit(read().order, { format: 'mp3' })
+    read().edit(read().order, { format: 'flac' })
+    expect(read().order.map((id) => read().tracks[id].format)).toEqual(['flac', 'mp3', 'flac'])
+  })
+
+  it('keeps only the latest batch available to drag, removing stale exports on edits', () => {
+    const first = { id: 'a01', name: 'A.flac' }
+    const second = { id: 'b01', name: 'B.mp3' }
+    read().finish('a', first)
+    read().beginBatch()
+    read().finish('b', second)
+    expect(selectReady(read())).toEqual([second])
+    read().edit(['a'], { cover: null })
+    expect(selectReady(read())).toEqual([second])
+    read().edit(['b'], { tags: { artist: 'New' } })
+    expect(selectReady(read())).toEqual([])
+  })
+
+  it('strips extensions in previews, verifies required fields and formats hour durations', () => {
+    const track = read().tracks.a
+    expect(trackName(track)).toBe('Artist - a')
+    expect(duration(track.duration)).toBe('1:04:19')
+    expect(duration(66)).toBe('1:06')
+    expect(missing(track)).toEqual([])
+    read().edit(['a'], { tags: { title: ' .mp3 ', artist: '  ' }, cover: null })
+    expect(missing(read().tracks.a)).toEqual(['title', 'artist', 'cover'])
+  })
+})

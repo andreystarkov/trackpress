@@ -1,0 +1,21 @@
+import type { Format, Output, Tags, Track } from '@contracts'
+
+export type Entry = Track & { output?: Output; issue?: string }
+export type Edit = { tags?: Partial<Tags>; format?: Format; cover?: string | null }
+export type SelectionMode = 'single' | 'toggle' | 'range'
+export type LibraryData = {
+  tracks: Record<string, Entry>
+  order: string[]
+  batch: string[]
+  selected: string[]
+  anchor?: string
+}
+export type Library = LibraryData & {
+  append: (tracks: Track[]) => void
+  select: (id: string, mode?: SelectionMode) => void
+  selectAll: () => void
+  remove: (ids: string[]) => void
+  edit: (ids: string[], edit: Edit) => void
+  beginBatch: () => void
+  finish: (id: string, output?: Output, issue?: string) => void
+}
