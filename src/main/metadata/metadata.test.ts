@@ -29,14 +29,14 @@ function redirect(location: string) {
   get.mockResolvedValueOnce({ status: 302, headers: { location } })
 }
 
-function soundCloud(image = '', kind = 'tracks') {
+function soundCloud(image = '', kind = 'tracks', title = 'Track by Artist', author = 'Artist') {
   respond(
     JSON.stringify({
       html: `<iframe src="https://w.soundcloud.com/player/?url=https://api-v2.soundcloud.com/${
         kind
       }/1"></iframe>`,
-      title: 'Track by Artist',
-      author_name: 'Artist',
+      title,
+      author_name: author,
       thumbnail_url: image,
     }),
   )
@@ -163,7 +163,7 @@ describe('downloadTrack', () => {
     onTestFinished(() => rm(folder, { recursive: true, force: true }))
     const file = join(folder, 'audio.mp3')
     await writeFile(file, 'audio')
-    soundCloud()
+    soundCloud('', 'tracks', 'Denev - Arupa Music Podcast #047 by Arupa Music', 'Arupa Music')
     runTool.mockImplementation(
       (
         _: string,
@@ -198,7 +198,7 @@ describe('downloadTrack', () => {
       path: await realpath(file),
       cover: null,
       duration: 23,
-      tags: { title: 'Track', artist: 'Artist', comment: 'Track comment' },
+      tags: { title: 'Arupa Music Podcast #047', artist: 'Denev', comment: 'Track comment' },
     })
     expect(progress).toEqual([0, 0.1, 0.5, 1])
     expect(runTool).toHaveBeenCalledWith(

@@ -1,3 +1,7 @@
+export const soundCloudArtistTitle = /^(.+?)\s+[-–—]\s+(.+)$/u
+export const soundCloudVersionSuffix =
+  /^(?:radio edit|extended mix|original mix|instrumental|live|remix|remastered(?: \d{4})?)$/iu
+
 export const metadataErrors = {
   link: 'Paste one SoundCloud or Bandcamp link.',
   soundCloud: 'Paste a link to a SoundCloud track or playlist.',

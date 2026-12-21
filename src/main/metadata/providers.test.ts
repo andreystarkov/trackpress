@@ -73,6 +73,22 @@ describe('SoundCloud oEmbed', () => {
     })
   })
 
+  it.each([
+    [
+      'Denev - Arupa Music Podcast #047 by Arupa Music',
+      'Arupa Music',
+      'Denev',
+      'Arupa Music Podcast #047',
+    ],
+    ['DJ-K – Day by Day - Original Mix.flac', 'Label', 'DJ-K', 'Day by Day - Original Mix'],
+    ['Guest — Episode #12 by Station', undefined, 'Guest', 'Episode #12'],
+    ['Self-Titled', 'Artist', 'Artist', 'Self-Titled'],
+    ['Song - Radio Edit', 'Artist', 'Artist', 'Song - Radio Edit'],
+    ['Show - Ep 2 > Guest by Label', 'Label', 'Guest', 'Show - Ep 2'],
+  ])('resolves SoundCloud credits for %s', (label, uploader, artist, title) => {
+    expect(parseSoundCloud(embed('tracks/123', label, uploader))).toMatchObject({ artist, title })
+  })
+
   it('strips only a matching author suffix and a trailing extension', () => {
     expect(parseSoundCloud(embed('tracks/123', 'Day by Day.mp3 by Artist'))).toMatchObject({
       title: 'Day by Day',

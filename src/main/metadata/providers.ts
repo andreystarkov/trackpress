@@ -1,5 +1,11 @@
 import { cleanTag, type RemoteMetadata } from '../../contracts'
-import { bandcampScripts, metadataErrors, soundCloudApiHosts } from './constants'
+import {
+  bandcampScripts,
+  metadataErrors,
+  soundCloudApiHosts,
+  soundCloudArtistTitle,
+  soundCloudVersionSuffix,
+} from './constants'
 
 type Details = Omit<RemoteMetadata, 'cover'> & { image: string }
 
@@ -29,12 +35,18 @@ function resourcePath(html: string) {
   return soundCloudApiHosts.has(url.hostname) ? url.pathname : ''
 }
 
-function soundCloudTags(label: string, attribution: string) {
+function splitSoundCloudAttribution(label: string, attribution: string) {
   const separator = label.lastIndexOf(' by ')
   const fallback = separator > 0 ? label.slice(separator + 4) : ''
   const author = attribution || fallback
   const hasAttribution = author && label.endsWith(` by ${author}`)
   const name = hasAttribution ? label.slice(0, -4 - author.length) : label
+
+  return { name, author }
+}
+
+function soundCloudTags(label: string, attribution: string) {
+  const { name, author } = splitSoundCloudAttribution(label, attribution)
   const parts = name.split(' > ').map(cleanTag)
   const [podcast, guest] = parts
 
@@ -43,6 +55,12 @@ function soundCloudTags(label: string, attribution: string) {
   }
 
   const title = cleanTag(name)
+  const credit = title.match(soundCloudArtistTitle)
+
+  if (credit && !soundCloudVersionSuffix.test(credit[2])) {
+    return { artist: credit[1], title: credit[2] }
+  }
+
   const artist = cleanTag(author)
 
   if (!title || !artist) {

@@ -49,6 +49,8 @@ Paste a SoundCloud or Bandcamp link below the preview and press **Enter**. To pi
 | Bandcamp album with multiple tracks | Artist and cover, keeping individual titles |
 | Local audio files | Selected tags and covers from the source files |
 
+For SoundCloud downloads and imports, Trackpress reads `Artist - Title` and `Series > Guest` from the track name before falling back to the uploader. Check the preview when a title contains a spaced dash.
+
 Use one source for the whole selection or one per track in queue order. Paste multiple links one per line and check the matches before applying. Comments and fields missing from the source stay unchanged.
 
 You can also download individual SoundCloud tracks you have permission to use. Removing a downloaded track or closing the app clears its temporary audio file.
