@@ -1,0 +1,83 @@
+name: Release Trackpress
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22.22.0'
+      - name: Check version and main ancestry
+        run: |
+          git merge-base --is-ancestor HEAD refs/remotes/origin/main
+          node scripts/release.mjs validate "$GITHUB_REF_NAME"
+
+  package:
+    needs: validate
+    uses: ./.github/workflows/package.yml
+
+  release:
+    needs: package
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    env:
+      GH_REPO: ${{ github.repository }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22.22.0'
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: Trackpress-*
+          path: release-artifacts
+      - name: Verify and collect release assets
+        run: node scripts/release.mjs collect "$GITHUB_REF_NAME" release-artifacts release-assets
+      - name: Upload the release and publish stable versions
+        shell: bash
+        run: |
+          tag="$GITHUB_REF_NAME"
+          release_state=$(gh api --paginate "repos/$GH_REPO/releases" --jq '.[] | [.tag_name, .draft] | @tsv')
+          draft=$(awk -v tag="$tag" '$1 == tag { print $2 }' <<< "$release_state")
+
+          if [[ "$draft" == false ]]; then
+            echo "Release $tag is already published."
+            exit 0
+          fi
+
+          if [[ -z "$draft" ]]; then
+            flags=()
+            if [[ "$tag" == *-* ]]; then
+              flags+=(--prerelease --latest=false)
+            fi
+            gh release create "$tag" --verify-tag --draft --title "Trackpress $tag" \
+              --generate-notes --notes-file .github/release-notes.md "${flags[@]}"
+          fi
+
+          files=(release-assets/*)
+          gh release upload "$tag" "${files[@]}" --clobber
+          gh release view "$tag" --json assets --jq '.assets[].name' | sort > uploaded-assets.txt
+          printf '%s\n' "${files[@]##*/}" | sort | diff -u - uploaded-assets.txt
+
+          if [[ "$tag" != *-* ]]; then
+            gh release edit "$tag" --draft=false
+          fi

@@ -56,7 +56,7 @@ function setupMenu(win: BrowserWindow) {
 
 function openWorkspace() {
   const win = new BrowserWindow({
-    title: 'Preparator 2',
+    title: 'Trackpress',
     width: 1140,
     height: 808,
     minWidth: 890,
@@ -123,7 +123,7 @@ function openWorkspace() {
   }
 }
 
-app.setName('Preparator 2')
+app.setName('Trackpress')
 void app.whenReady().then(() => {
   if (!app.isPackaged && isMac) {
     app.dock?.setIcon(nativeImage.createFromPath(iconPath))

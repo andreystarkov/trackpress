@@ -126,8 +126,16 @@ Run `npm run package:dir` for an unpacked app or `npm run package` for distribut
 | Windows x64 | NSIS installer |
 | Linux x64 | AppImage and tar.gz |
 
-The [GitHub Actions workflow](.github/workflows/build.yml) runs lint and tests, builds on native runners, verifies an audio round trip in the packaged app and uploads build artifacts.
+The [build workflow](.github/workflows/build.yml) runs lint and tests, builds on native runners, verifies an audio round trip in the packaged app and uploads build artifacts. Published installers and checksums are available on [GitHub Releases](https://github.com/andreystarkov/trackpress/releases).
 
 For cross-platform packaging, download the target tools first. For example, run `npm run tools -- win32 x64` before `./node_modules/.bin/electron-builder --win nsis zip --x64 --publish never`. Verify each build on its target platform. The tool manifest also includes Linux ARM64.
 
-macOS builds use ad hoc signing. Windows builds are unsigned. Public distribution requires a separate signing and release process. The FFmpeg license and build README for each target ship alongside the executables. Review the licenses and source distribution obligations for the bundled tools, fonts and dependencies before redistribution.
+macOS builds use ad hoc signing. Windows builds are unsigned. The FFmpeg license and build README for each target ship alongside the executables. Review the licenses and source distribution obligations for the bundled tools, fonts and dependencies before redistribution.
+
+### Cut a release
+
+1. Update the version with `npm version <version> --no-git-tag-version` and merge the version change into `main`. Use a stable version such as `2.0.0` or a prerelease such as `2.0.0-beta.2` or `2.0.0-rc.1`.
+2. Tag the version commit with `git tag -a v<version> <commit> -m "Trackpress v<version>"`, then push that tag with `git push origin v<version>`.
+3. Check the [release workflow](.github/workflows/release.yml). It publishes stable releases after all four verified builds and their checksums are attached. Beta and RC tags create draft prereleases for review. Publish a reviewed draft from the Releases page.
+
+On failure, rerun the workflow for the same tag. It can replace files on an existing draft. For a fix after publication, cut a new version.

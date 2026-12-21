@@ -1,5 +1,5 @@
 appId: studio.preparator.desktop
-productName: Preparator 2
+productName: Trackpress
 directories:
   output: release
 files:
@@ -10,7 +10,7 @@ extraResources:
     to: bin
   - from: build/icons/icon.png
     to: icon.png
-artifactName: Preparator-${version}-${os}-${arch}.${ext}
+artifactName: Trackpress-${version}-${os}-${arch}.${ext}
 npmRebuild: false
 mac:
   identity: '-'
