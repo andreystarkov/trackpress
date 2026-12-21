@@ -1,0 +1,36 @@
+appId: studio.preparator.desktop
+productName: Preparator 2
+directories:
+  output: release
+files:
+  - out/**/*
+  - package.json
+extraResources:
+  - from: vendor/${os}-${arch}
+    to: bin
+  - from: build/icons/icon.png
+    to: icon.png
+artifactName: Preparator-${version}-${os}-${arch}.${ext}
+npmRebuild: false
+mac:
+  identity: '-'
+  hardenedRuntime: false
+  category: public.app-category.music
+  icon: build/icons/icon.icns
+  target:
+    - zip
+    - dmg
+win:
+  icon: build/icons/icon.ico
+  target: nsis
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+linux:
+  icon: build/icons/icon.png
+  category: AudioVideo
+  maintainer: Andrey Starkov
+  target:
+    - AppImage
+    - tar.gz
+publish: null
