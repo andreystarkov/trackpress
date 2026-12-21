@@ -1,1 +1,75 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="1024" height="1024"><defs><linearGradient id="_R_0_" x1="30%" y1="0%" x2="70%" y2="100%"><stop stop-color="#37a0ff"></stop><stop offset="0.45" stop-color="#285dff"></stop><stop offset="1" stop-color="#143fe2"></stop></linearGradient></defs><path d="M32 0C48 0 53 0 58.5 5.5S64 16 64 32S64 53 58.5 58.5S48 64 32 64S11 64 5.5 58.5S0 48 0 32S0 11 5.5 5.5S16 0 32 0Z" fill="url(#_R_0_)"></path><g fill="none" stroke="#ffffff" stroke-linecap="round" stroke-width="4.8"><path d="M13 27 C20 27 21.5 17 28 17 S35.5 24 41 24 S47 17 51 17" transform="translate(0 0)"></path><path d="M13 27 C20 27 21.5 17 28 17 S35.5 24 41 24 S47 17 51 17" transform="translate(0 10)"></path><path d="M13 27 C20 27 21.5 17 28 17 S35.5 24 41 24 S47 17 51 17" transform="translate(0 20)"></path></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 480 480">
+  <defs>
+    <linearGradient id="right" gradientUnits="userSpaceOnUse" x1="324" y1="212" x2="407" y2="330">
+      <stop stop-color="#1a1a1a"/>
+      <stop offset=".22" stop-color="#3e3e3e"/>
+      <stop offset=".32" stop-color="#3f3f3f"/>
+      <stop offset=".88" stop-color="#262626"/>
+      <stop offset="1" stop-color="#1a1a1a"/>
+    </linearGradient>
+    <linearGradient id="rightLight" gradientUnits="userSpaceOnUse" x1="360" y1="170" x2="457" y2="333">
+      <stop stop-color="#161616"/>
+      <stop offset=".1" stop-color="#323232"/>
+      <stop offset=".23" stop-color="#5b5b5b"/>
+      <stop offset=".3" stop-color="#626262"/>
+      <stop offset=".45" stop-color="#585858"/>
+      <stop offset=".7" stop-color="#515151"/>
+      <stop offset=".85" stop-color="#494949"/>
+      <stop offset=".92" stop-color="#3c3c3c"/>
+      <stop offset="1" stop-color="#1c1c1c"/>
+    </linearGradient>
+    <linearGradient id="loop" gradientUnits="userSpaceOnUse" x1="486" y1="399" x2="494" y2="455">
+      <stop stop-color="#191919"/>
+      <stop offset=".5" stop-color="#3a3a3a"/>
+      <stop offset=".72" stop-color="#454545"/>
+      <stop offset="1" stop-color="#454545"/>
+    </linearGradient>
+    <linearGradient id="inside" gradientUnits="userSpaceOnUse" x1="427" y1="398" x2="434" y2="435">
+      <stop stop-color="#171717"/>
+      <stop offset="1" stop-color="#1f1f1f"/>
+    </linearGradient>
+    <linearGradient id="ribbon" gradientUnits="userSpaceOnUse" x1="260" y1="347" x2="436" y2="457">
+      <stop stop-color="#1b1b1b"/>
+      <stop offset=".18" stop-color="#2d2d2d"/>
+      <stop offset=".36" stop-color="#373737"/>
+      <stop offset=".64" stop-color="#505050"/>
+      <stop offset="1" stop-color="#505050"/>
+    </linearGradient>
+    <linearGradient id="ribbonLight" gradientUnits="userSpaceOnUse" x1="454" y1="333" x2="191" y2="399">
+      <stop stop-color="#616161"/>
+      <stop offset=".35" stop-color="#5e5e5e"/>
+      <stop offset=".6" stop-color="#3c3c3c"/>
+      <stop offset=".88" stop-color="#1d1d1d"/>
+      <stop offset="1" stop-color="#181818"/>
+    </linearGradient>
+    <linearGradient id="left" gradientUnits="userSpaceOnUse" x1="220" y1="255" x2="300" y2="361">
+      <stop stop-color="#212121"/>
+      <stop offset=".77" stop-color="#4d4d4d"/>
+      <stop offset="1" stop-color="#4e4e4e"/>
+    </linearGradient>
+    <linearGradient id="leftLight" gradientUnits="userSpaceOnUse" x1="185" y1="225" x2="280" y2="390">
+      <stop stop-color="#3d3d3d"/>
+      <stop offset=".22" stop-color="#464646"/>
+      <stop offset=".64" stop-color="#525252"/>
+      <stop offset=".8" stop-color="#515151"/>
+      <stop offset="1" stop-color="#545454"/>
+    </linearGradient>
+    <linearGradient id="foldShade" gradientUnits="userSpaceOnUse" x1="370" y1="240" x2="393" y2="226">
+      <stop stop-color="#151515" stop-opacity=".42"/>
+      <stop offset="1" stop-color="#151515" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <path fill="#151515" stroke="#151515" stroke-width="2"
+    d="M151 1H329C384 1 411 6 436 24C469 48 479 80 479 151V329C479 384 474 411 456 436C432 469 400 479 329 479H151C96 479 69 474 44 456C11 432 1 400 1 329V151C1 96 6 69 24 44C48 11 80 1 151 1Z"/>
+  <g transform="translate(240 240) scale(.9) translate(-321 -316)">
+    <path fill="url(#right)" d="M303 206L350 156Q356 162 360 169L470 353L408 356L329 225Q323 214 315 222Z"/>
+    <path fill="url(#rightLight)" d="M334 185L360 169L470 353L442 354Z"/>
+    <path fill="url(#foldShade)" d="M334 185L360 169L470 353L442 354Z"/>
+    <path fill="url(#loop)" d="M305 422C358 445 407 466 449 466C486 466 503 447 503 422Q503 406 493 391L390 378Z"/>
+    <path fill="url(#inside)" d="M357 401C407 423 481 448 503 422Q503 406 493 391L400 372Z"/>
+    <path fill="url(#ribbon)" d="M180 426L213 378C225 393 269 371 347 350C411 332 453 325 466 346L495 395Q502 407 503 422C501 382 462 382 408 398C331 420 237 461 190 461Z"/>
+    <path fill="url(#ribbonLight)" d="M180 426L213 378C225 393 269 371 347 350C411 332 453 325 466 346L484 376C467 347 417 361 342 384C265 408 211 422 189 443Z"/>
+    <path fill="url(#left)" d="M190 461C149 466 125 423 147 387L282 165C300 135 341 136 360 169C343 172 334 190 315 222L196 412Q181 437 190 461Z"/>
+    <path fill="url(#leftLight)" d="M190 461C149 466 125 423 147 387L282 165C300 135 341 136 360 169C342 157 325 162 311 179C277 220 204 346 175 393C157 422 163 450 190 461Z"/>
+  </g>
+</svg>

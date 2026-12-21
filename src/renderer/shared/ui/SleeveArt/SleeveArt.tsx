@@ -1,7 +1,7 @@
 import { memo, useId } from 'react'
 
 import { useTheme } from '../../theme'
-import { brandRows, brandWave } from '../constants'
+import { brandIcon } from '../constants'
 import { grooveRadii, trackBreaks, waveLines } from './constants'
 import { Artwork, Disc, Sleeve } from './SleeveArtStyles'
 import type { SleeveArtProps } from './types'
@@ -251,21 +251,13 @@ function AlbumSleeve({ id }: { id: string }) {
             />
           ))}
         </g>
-        <g
-          transform="translate(7 6) scale(0.52)"
-          fill="none"
-          stroke={ink.paper}
-          strokeLinecap="round"
-          strokeWidth="4.8"
-        >
-          {brandRows.map((y) => (
-            <path
-              key={y}
-              d={brandWave}
-              transform={`translate(0 ${y})`}
-            />
-          ))}
-        </g>
+        <image
+          href={brandIcon}
+          x="11"
+          y="10"
+          width="26"
+          height="26"
+        />
         <rect
           width="146"
           height="146"
