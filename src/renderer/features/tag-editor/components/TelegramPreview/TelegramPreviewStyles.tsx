@@ -3,9 +3,10 @@ import styled from '@emotion/styled'
 export const Header = styled.div`
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  gap: ${({ theme }) => theme.space(8)};
   margin-bottom: ${({ theme }) => theme.space(9)};
   h3 {
+    margin-right: auto;
     font-size: ${({ theme }) => theme.font.size.md};
     font-weight: ${({ theme }) => theme.font.weight.semibold};
   }
@@ -15,14 +16,31 @@ export const Header = styled.div`
   }
 `
 export const Bubble = styled.div`
-  display: flex;
-  align-items: center;
   background: ${({ theme }) => theme.colors.accentSoft};
   border-radius: ${({ theme }) => theme.radius.lg};
-  padding: ${({ theme }) => theme.space(12)} ${({ theme }) => theme.space(16)};
-  gap: ${({ theme }) => theme.space(13)};
+  overflow: hidden;
+  &[data-inline] {
+    max-height: ${({ theme }) => theme.size(204)};
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
 `
-export const Disk = styled.div`
+export const Song = styled.button`
+  display: flex;
+  align-items: center;
+  color: inherit;
+  background: transparent;
+  border: none;
+  outline-offset: -2px;
+  width: 100%;
+  text-align: left;
+  padding: ${({ theme }) => theme.space(10)} ${({ theme }) => theme.space(16)};
+  gap: ${({ theme }) => theme.space(13)};
+  &:enabled:hover {
+    background: ${({ theme }) => theme.colors.hover};
+  }
+`
+export const Disk = styled.span`
   width: ${({ theme }) => theme.size(48)};
   height: ${({ theme }) => theme.size(48)};
   flex-shrink: 0;
@@ -42,7 +60,7 @@ export const Disk = styled.div`
     fill: currentColor;
   }
 `
-export const Label = styled.div`
+export const Label = styled.span`
   min-width: 0;
   display: grid;
   gap: ${({ theme }) => theme.space(2)};

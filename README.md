@@ -35,7 +35,7 @@
 
 1. **Add your tracks.** Drop files into the window or press **⌘ + O** on macOS or **Ctrl + O** on Windows and Linux. Trackpress reads FLAC, MP3, WAV, AIFF, M4A, Ogg, Opus and [other formats](src/contracts/constants.ts).
 2. **Select the batch.** Click **Select all** or check individual tracks. Drop a cover onto the selection. Leave fields marked **Different values** alone to keep each track’s own tags.
-3. **Check the preview.** Each track needs a title, artist and cover. Trackpress can fill missing tags from filenames like `Artist - Title.wav`. **In Telegram** shows how the first selected track might look in a chat.
+3. **Arrange and preview the post.** Drag rows to reorder the queue. **In Telegram** shows the entire queue and total duration. Expand the preview to see the post together or click a track to edit it. Each track needs a title, artist and cover. Trackpress can fill missing tags from filenames like `Artist - Title.wav`.
 4. **Export copies.** Choose **FLAC** or **MP3**, then export the selection or the whole queue. Trackpress verifies each file and adds a suffix if the name is already taken.
 5. **Post to Telegram.** Drag **Ready to send** into a Telegram Desktop chat or channel and send the files as music. The handle includes successful exports from the latest batch. Click it to find the files on disk. Trackpress never sends messages for you.
 
