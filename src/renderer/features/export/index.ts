@@ -1,1 +1,2 @@
-export { ExportBar } from './components/ExportBar'
+export { ExportBar } from './components'
+export { useExport } from './hooks'

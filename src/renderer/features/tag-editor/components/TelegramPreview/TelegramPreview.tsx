@@ -2,7 +2,7 @@ import { Play } from 'lucide-react'
 
 import { t } from '@/shared/i18n'
 
-import { usePreview } from '../../hooks/usePreview'
+import { usePreview } from '../../hooks'
 import { Bubble, Disk, Header, Label } from './TelegramPreviewStyles'
 
 export function TelegramPreview() {

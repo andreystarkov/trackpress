@@ -15,7 +15,11 @@
     "esModuleInterop": true,
     "jsx": "react-jsx",
     "types": ["node", "vite/client"],
-    "paths": { "@/*": ["./src/renderer/*"], "@contracts": ["./src/contracts/index.ts"] }
+    "paths": {
+      "@/*": ["./src/renderer/*"],
+      "@contracts": ["./src/contracts/index.ts"],
+      "feature/*": ["./src/renderer/features/*/index.ts"]
+    }
   },
   "include": ["src", "electron.vite.config.mts", "vitest.config.mts"]
 }

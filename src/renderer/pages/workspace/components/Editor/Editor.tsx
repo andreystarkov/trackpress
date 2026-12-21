@@ -1,9 +1,9 @@
-import { FormatPicker, TagFields, TelegramPreview } from '@/features/tag-editor'
-import { ImportOptions, InlineImport } from '@/features/tag-import'
 import { t } from '@/shared/i18n'
+import { FormatPicker, TagFields, TelegramPreview } from 'feature/tag-editor'
+import { ImportOptions, InlineImport } from 'feature/tag-import'
 
 import { Content, Note, Pane, Title } from './EditorStyles'
-import { useEditor } from './hooks/useEditor'
+import { useEditor } from './hooks'
 
 export function Editor() {
   const { multiple, count, selection } = useEditor()

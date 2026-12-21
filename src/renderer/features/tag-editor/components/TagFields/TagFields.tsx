@@ -3,7 +3,7 @@ import { ImagePlus, Images, Trash2 } from 'lucide-react'
 import { t } from '@/shared/i18n'
 import { Button, TextInput } from '@/shared/ui'
 
-import { useTagFields } from '../../hooks/useTagFields'
+import { useTagFields } from '../../hooks'
 import { Artwork, Buttons, Comment, Cover, Fields, Label, Layout } from './TagFieldsStyles'
 
 function CoverPreview({ cover }: { cover: string | null | undefined }) {

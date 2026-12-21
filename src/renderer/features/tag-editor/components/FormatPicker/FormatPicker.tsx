@@ -2,7 +2,7 @@ import { LockKeyhole } from 'lucide-react'
 
 import { t } from '@/shared/i18n'
 
-import { useFormat } from '../../hooks/useFormat'
+import { useFormat } from '../../hooks'
 import { formats } from '../../model/constants'
 import { Heading, Hint, Lock, Option, Options, Row } from './FormatPickerStyles'
 

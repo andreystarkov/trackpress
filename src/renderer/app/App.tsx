@@ -1,7 +1,7 @@
 import { Workspace } from '@/pages/workspace'
 import { GlobalStyles, ThemeProvider } from '@/shared/theme'
 
-import { useAppearance } from './hooks/useAppearance'
+import { useAppearance } from './hooks'
 
 export function App() {
   const { theme, appearance, change } = useAppearance()

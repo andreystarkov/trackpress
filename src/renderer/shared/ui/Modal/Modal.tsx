@@ -3,7 +3,7 @@ import { X } from 'lucide-react'
 import { t } from '@/shared/i18n'
 
 import { Button } from '../Button'
-import { useDialog } from './hooks/useDialog'
+import { useDialog } from './hooks'
 import { Actions, Body, Container, Head } from './ModalStyles'
 import type { ModalProps } from './types'
 

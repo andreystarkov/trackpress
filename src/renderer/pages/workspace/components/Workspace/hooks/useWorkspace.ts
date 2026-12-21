@@ -1,5 +1,5 @@
 import { selectCount, useLibrary } from '@/entities/library'
-import { useIntake } from '@/features/intake'
+import { useIntake } from 'feature/intake'
 
 export function useWorkspace() {
   const count = useLibrary(selectCount)

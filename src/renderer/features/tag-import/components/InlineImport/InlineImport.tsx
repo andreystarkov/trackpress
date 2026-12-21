@@ -3,7 +3,7 @@ import { ArrowDownToLine, Link2 } from 'lucide-react'
 import { t } from '@/shared/i18n'
 import { Button, TextInput } from '@/shared/ui'
 
-import { useInlineImport } from '../../hooks/useInlineImport'
+import { useInlineImport } from '../../hooks'
 import { Field, Form } from './InlineImportStyles'
 
 export function InlineImport() {

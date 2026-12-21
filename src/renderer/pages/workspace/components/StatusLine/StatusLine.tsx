@@ -4,7 +4,7 @@ import { t } from '@/shared/i18n'
 import { Button } from '@/shared/ui'
 
 import { statusIcons } from './constants'
-import { useStatus } from './hooks/useStatus'
+import { useStatus } from './hooks'
 import { Detail, InfoText, Line, Progress } from './StatusLineStyles'
 
 export function StatusLine() {

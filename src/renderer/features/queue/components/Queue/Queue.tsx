@@ -1,10 +1,9 @@
 import { Trash2 } from 'lucide-react'
 
 import { t } from '@/shared/i18n'
-import { Button } from '@/shared/ui'
-import { Modal } from '@/shared/ui/Modal'
+import { Button, Modal } from '@/shared/ui'
 
-import { useQueue } from '../../hooks/useQueue'
+import { useQueue } from '../../hooks'
 import { QueueRow } from '../QueueRow'
 import { Count, Footer, Header, Heading, List, Note, Selected, Sidebar } from './QueueStyles'
 

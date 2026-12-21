@@ -1,3 +1,3 @@
-export { useIntake } from './hooks/useIntake'
-export { Welcome } from './components/Welcome'
-export { DownloadForm } from './components/DownloadForm'
+export { DownloadForm, Welcome } from './components'
+export type { WelcomeProps } from './components'
+export { useDownload, useIntake } from './hooks'

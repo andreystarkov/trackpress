@@ -1,7 +1,7 @@
 import { memo } from 'react'
 import { Check, CircleAlert, CircleCheck, Music2, TriangleAlert } from 'lucide-react'
 
-import { useQueueRow } from '../../hooks/useQueueRow'
+import { useQueueRow } from '../../hooks'
 import {
   Artist,
   Checkbox,

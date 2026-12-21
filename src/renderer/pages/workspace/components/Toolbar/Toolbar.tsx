@@ -1,12 +1,11 @@
 import { CloudDownload, Plus } from 'lucide-react'
 
-import { DownloadForm } from '@/features/intake'
 import { t } from '@/shared/i18n'
-import { BrandMark, Button } from '@/shared/ui'
-import { Modal } from '@/shared/ui/Modal'
+import { BrandMark, Button, Modal } from '@/shared/ui'
+import { DownloadForm } from 'feature/intake'
 
 import { choices } from './constants'
-import { useToolbar } from './hooks/useToolbar'
+import { useToolbar } from './hooks'
 import { Brand, Group, Header, Line, Mode, Toggle } from './ToolbarStyles'
 import type { ToolbarProps } from './types'
 

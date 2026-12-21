@@ -1,10 +1,9 @@
 import { Files, SlidersHorizontal } from 'lucide-react'
 
 import { t } from '@/shared/i18n'
-import { Button } from '@/shared/ui'
-import { Modal } from '@/shared/ui/Modal'
+import { Button, Modal } from '@/shared/ui'
 
-import { useImportOptions } from '../../hooks/useImportOptions'
+import { useImportOptions } from '../../hooks'
 import { fieldNames } from '../../model/constants'
 import { Body, Choices, Links, Pairs, Row, Switch, Text, Warning } from './ImportOptionsStyles'
 

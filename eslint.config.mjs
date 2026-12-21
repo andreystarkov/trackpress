@@ -53,7 +53,7 @@ export default defineConfig(
             { groupName: 'react', elementNamePattern: '^react(-dom)?(/|$)' },
             { groupName: 'contracts', elementNamePattern: '^@contracts(/|$)' },
           ],
-          internalPattern: ['^@/'],
+          internalPattern: ['^@/', '^feature/'],
           groups: [
             'builtin',
             'react',
@@ -154,7 +154,13 @@ export default defineConfig(
         'error',
         {
           paths: [...builtinModules, 'electron'].map((name) => ({ name, message: rendererApi })),
-          patterns: [{ regex: '^(node:|electron/)', message: rendererApi }],
+          patterns: [
+            { regex: '^(node:|electron/)', message: rendererApi },
+            {
+              regex: '^(@/features/|feature/[^/]+/)',
+              message: 'Импортируй компоненты и hooks через feature/<name>.',
+            },
+          ],
         },
       ],
     },

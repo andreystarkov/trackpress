@@ -3,7 +3,7 @@ import { ArrowUpFromLine, FolderOpen, GripVertical, ShieldCheck } from 'lucide-r
 import { t } from '@/shared/i18n'
 import { Button } from '@/shared/ui'
 
-import { useExport } from '../../hooks/useExport'
+import { useExport } from '../../hooks'
 import { Actions, Bar, Handle, Originals, Ready } from './ExportBarStyles'
 
 export function ExportBar() {

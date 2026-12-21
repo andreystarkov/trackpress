@@ -3,7 +3,7 @@ import { CloudDownload, Download } from 'lucide-react'
 import { t } from '@/shared/i18n'
 import { Button, TextInput } from '@/shared/ui'
 
-import { useDownload } from '../../hooks/useDownload'
+import { useDownload } from '../../hooks'
 import { Form, Input } from './DownloadFormStyles'
 
 export function DownloadForm({ onSubmit }: { onSubmit?: () => void }) {
