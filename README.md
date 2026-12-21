@@ -1,77 +1,125 @@
-# Preparator 2
+<p align="center">
+  <img src="build/icons/icon.svg" width="88" height="88" alt="">
+</p>
 
-A desktop editor for preparing music for Telegram. Preparator reads audio locally, edits a queue of tracks, and writes new MP3 or FLAC files. It never sends a message or uploads your source audio. The Telegram preview approximates the receiving client.
+<h1 align="center">Trackpress</h1>
 
-## Workflow
+<p align="center">
+  Edit music tags and artwork in batches, then drag the finished tracks into Telegram Desktop.
+</p>
 
-1. Drag one or more files into the window or press **Ctrl/Cmd + O**. MP3, FLAC, WAV, AIFF, M4A, Ogg, Opus and other FFmpeg-readable formats are supported. You can also import an accessible SoundCloud track from a URL. Use audio you have permission to download.
-2. Select rows with checkboxes, **Ctrl/Cmd** or **Shift**. In the queue, arrow keys move the selection, **Ctrl/Cmd + A** selects all and **Delete** opens the removal dialog. A mixed field keeps each track’s original value until you edit that field.
-3. Edit **Title**, **Artist** and **Comment**. Choose a cover or drop an image into the window. File names in the form `Artist - Title` supply missing tags. The app removes trailing audio extensions from artist and title on export.
-4. Paste a SoundCloud or Bandcamp URL below the preview and press **Enter** to apply metadata to the selection. A SoundCloud playlist supplies artwork. A multi-track Bandcamp album supplies the artist and artwork and leaves the track titles intact. Missing fields are preserved. Comments are never overwritten by tag import.
-5. For a selective import, open **Import options** with **Ctrl/Cmd + I**. Choose audio files or paste links, one per line. Use a single source for the whole selection or match sources in queue order. Check the mapping and select which fields to replace.
-6. Choose MP3 or FLAC. Original MP3 files stay MP3 even in a mixed selection. Matching codecs use stream copy. MP3 conversion uses 320 kbps, 44.1 kHz stereo. FLAC preserves the decoded audio, including any previous loss of fidelity.
-7. Export the selection or the whole queue. Each item needs a title, artist and cover. A front cover is cropped to a 320 × 320 JPEG and embedded in ID3v2.3 or FLAC. FFprobe verifies the result before the file appears in the destination. Duplicate names receive a suffix and existing files stay intact.
-8. Drag the **Ready to send** handle to Telegram Desktop or open the destination folder. The handle includes only successful outputs from the latest export batch. Cancelling leaves completed files on disk. Send them as music. Telegram controls the final display.
+<p align="center">
+  <a href="#prepare-your-first-batch">Quick start</a> ·
+  <a href="#run-from-source">Run from source</a> ·
+  <a href="#desktop-builds">Desktop builds</a> ·
+  <a href="https://github.com/andreystarkov/trackpress/actions/workflows/build.yml">Build status</a>
+</p>
 
-Edits and the queue live in memory until you close the window. Export before closing. Temporary SoundCloud downloads are removed when the track leaves the queue or the app closes. Appearance follows your system by default and can be overridden. The interface uses the first supported language in system preferences, English or Russian, with an English fallback.
+Trackpress runs on macOS, Windows and Linux. You can give a whole album the same cover and artist while keeping each track’s title. Preview the first selected track, then export new MP3 or FLAC files. Your originals stay untouched.
 
-## Development
+Local editing works offline. Trackpress never uploads your source audio or sends messages. You decide what to share in Telegram.
 
-Use Node.js 22.22 and npm 11. From this directory run
+## Prepare your first batch
+
+1. **Add tracks.** Drop files into the window or press **Ctrl/Cmd + O**. Trackpress accepts MP3, FLAC, WAV, AIFF, M4A, Ogg, Opus and [other audio formats](src/contracts/constants.ts). You can also paste a SoundCloud track URL if you have permission to download it.
+2. **Select and edit.** Use checkboxes, **Ctrl/Cmd** or **Shift** to select tracks. Edit **Title**, **Artist** or **Comment** and drop in a cover image. Fields marked **Different values** keep each track’s original value until you edit them.
+3. **Check the preview.** Each track needs a title, artist and cover. Trackpress can fill missing tags from filenames like `Artist - Title.wav`. The preview approximates how Telegram will display the track.
+4. **Export.** Choose MP3 or FLAC, then export the selection or the whole queue. Trackpress checks each file with FFprobe and adds a suffix if the destination name already exists.
+5. **Share.** Drag **Ready to send** into Telegram Desktop and send the files as music. The handle includes only successful exports from the latest batch. Use **Show in folder** to find them on disk.
+
+**Export before closing the window.** The queue and pending edits live in memory. Cancelling an export keeps completed files on disk. Removing a downloaded track or closing the app clears its temporary audio file.
+
+### Import tags and artwork
+
+Paste a SoundCloud or Bandcamp link below the preview and press **Enter**. To choose which fields to replace, open **Import options** with **Ctrl/Cmd + I**.
+
+| Source | What Trackpress applies |
+| --- | --- |
+| SoundCloud or Bandcamp track | Available title, artist and artwork |
+| SoundCloud playlist | Artwork only |
+| Multi-track Bandcamp album | Artist and artwork, preserving individual titles |
+| Local audio files | Selected fields from the source files |
+
+Use one source for the entire selection or supply one per track in queue order. Paste multiple links one per line and check the mapping before applying. Imports preserve comments and any fields missing from the source.
+
+### Export quality
+
+- **MP3** — Original MP3 audio stays in MP3 and is copied without re-encoding, even in a mixed selection. Other audio converted to MP3 uses 320 kbps, 44.1 kHz stereo.
+- **FLAC** — Matching FLAC streams are copied. Conversion preserves the decoded audio, including any loss of quality from earlier encoding.
+- **Artwork** — Trackpress crops the front cover to a 320 × 320 JPEG and embeds it in ID3v2.3 or FLAC metadata. It also removes trailing audio extensions from artist and title tags.
+
+### Keyboard shortcuts
+
+| Shortcut | Action |
+| --- | --- |
+| Ctrl/Cmd + O | Add audio files |
+| Ctrl/Cmd + I | Open import options |
+| ↑ / ↓ | Move through the queue |
+| Shift + click | Select a range |
+| Ctrl/Cmd + A | Select all tracks in the queue |
+| Delete / Backspace | Open the removal dialog |
+
+Trackpress follows your system appearance by default. You can also choose a light or dark theme. The interface uses the first supported language in your system preferences, English or Russian, with English as the fallback.
+
+## Run from source
+
+Use Node.js 22.22 and npm 11.
 
 ```sh
+git clone https://github.com/andreystarkov/trackpress.git
+cd trackpress
 npx --yes npm@11 ci
 npm run tools
 npm run dev
 ```
 
-`npm run tools` downloads FFmpeg, FFprobe and yt-dlp for the current host and verifies the files against pinned SHA-256 digests. The tools live under `vendor/<os>-<arch>`. Development falls back to PATH for missing executables. Packaged apps use only bundled executables. Electron downloads its runtime on first use.
+The tools script downloads FFmpeg, FFprobe and yt-dlp for your platform, verifies their pinned SHA-256 digests and stores them in `vendor/<os>-<arch>`. Development can also find missing tools on `PATH`. Packaged builds use the bundled executables. Electron downloads its runtime on first use.
+
+### Development and tests
 
 | Command | Purpose |
 | --- | --- |
-| `npm run lint` | Check imports, formatting, typed rules, React hooks and Zustand usage. Run separately from `check`. |
-| `npm run lint:fix -- src/renderer/app/App.tsx` | Apply ESLint fixes and Prettier to the listed files. Omitting paths targets the whole project. |
-| `npm run test:lint` | Run regression tests for the ESLint configuration and local Zustand rule. |
-| `npm run lint:fix -- <paths>` | Apply ESLint and Prettier to the files being edited, following [AGENTS.md](AGENTS.md). |
-| `npm run lint -- --max-warnings 0` | Lint the project using the same threshold as CI. |
-| `npm run test:lint` | Test the ESLint rules for React, imports and Zustand access. |
-| `npm run check` | TypeScript and offline Vitest suites. Make FFmpeg and FFprobe available on PATH or set `FFMPEG_PATH` and `FFPROBE_PATH`. |
-| `npm run build` | Type check and build Electron main, preload and renderer into `out`. |
+| `npm run lint -- --max-warnings 0` | Check formatting, imports, TypeScript, React hooks and Zustand usage with the CI threshold. |
+| `npm run lint:fix -- src/renderer/app/App.tsx` | Apply ESLint and Prettier fixes to the listed files. Omit paths to target the whole project. |
+| `npm run test:lint` | Test the ESLint configuration and local Zustand rule. |
+| `npm run check` | Run TypeScript and the offline Vitest suites. Put FFmpeg and FFprobe on `PATH` or set `FFMPEG_PATH` and `FFPROBE_PATH`. |
+| `npm run build` | Type-check and build the Electron main process, preload and renderer into `out/`. |
 | `npm run start` | Launch the last production build. |
-| `npm run smoke` | Run the built app in a temporary Electron profile with generated audio. Exercises file drops, batch editing, import, validation, export and drag scope. Run tools and build first. |
-| `node scripts/check-package.mjs .` | Import a WAV, export both formats, and read the files back through the desktop bridge. Replace `.` with an executable or a macOS app path to test a package. |
-| `npm run package:dir` | Build an unpacked app for the current OS under `release`. |
-| `npm run package` | Build local distributables without publishing. |
+| `npm run smoke` | Exercise file drops, editing, import, validation, export and drag behavior with generated audio in a temporary Electron profile. Run `tools` and `build` first. |
+| `node scripts/check-package.mjs .` | Import a WAV, export both formats and read them back. Replace `.` with an executable or macOS app path to test a packaged build. |
 
-Set `METADATA_LIVE=1` for opt-in provider tests in Vitest and the UI smoke test. To include a download in Vitest, also set `METADATA_DOWNLOAD_URL` to an accessible, short SoundCloud track. These tests contact public providers and can fail if a track is unavailable or changes.
+Set `METADATA_LIVE=1` to include live provider checks in Vitest and the UI smoke test. Set `METADATA_DOWNLOAD_URL` to a short, accessible SoundCloud track to exercise downloads in Vitest. These checks depend on provider availability.
 
-## Architecture
+### Architecture
 
-| Layer | Responsibility |
+| Module | Responsibility |
 | --- | --- |
-| `src/contracts` | TypeScript contracts, IPC channels and shared tag normalization. |
-| `src/main` | Electron window, native file dialogs, opaque file handles, cancellation and work directory lifecycle. |
-| `src/main/audio` | FFmpeg/FFprobe process runner, artwork, codec selection, output verification and safe publication. |
-| `src/main/metadata` | Provider URL validation, Axios requests, SoundCloud oEmbed, Bandcamp structured data and yt-dlp integration. |
-| `src/preload` | Typed context bridge. Renderer components have no Node or raw IPC access. |
-| `src/renderer/app` | React root, QueryClient, theme and global styles. |
-| `src/renderer/pages/workspace` | Composes the queue, editor, import actions, progress and export bar. |
-| `src/renderer/features` | Vertical slices for intake, queue, tag editing, tag import and export. |
-| `src/renderer/entities/library` | Zustand track state, selection, batch scope, selectors and pure transformations. |
-| `src/renderer/shared` | Desktop API, translations, task coordination, design tokens and controls. |
+| [Contracts](src/contracts) | Shared types, IPC channels and tag normalization |
+| [Main process](src/main) | Windows, file dialogs, opaque file handles, cancellation and temporary workspaces |
+| [Audio](src/main/audio) | FFmpeg and FFprobe, artwork, codec selection, verification and file output |
+| [Metadata](src/main/metadata) | URL validation, Axios requests, SoundCloud oEmbed, Bandcamp metadata and yt-dlp |
+| [Preload](src/preload) | Typed desktop bridge that keeps Node and raw IPC out of the renderer |
+| [App](src/renderer/app) and [workspace](src/renderer/pages/workspace) | React root, QueryClient, theme, queue, editor and export controls |
+| [Features](src/renderer/features) | Intake, queue interactions, tag editing, metadata import and export |
+| [Library](src/renderer/entities/library) | Zustand track state, selection, batch scope, selectors and state transitions |
+| [Shared UI and services](src/renderer/shared) | Desktop API, translations, task coordination, design tokens and controls |
 
-Each slice exposes a public `index.ts`. Component folders contain JSX, tagged Emotion styles and any local types or utilities. Named hooks own interaction and platform behavior. Shared state lives in Zustand. TanStack Query handles metadata caching, in-flight deduplication and mutations. Axios runs in the main process. One job at a time owns progress and cancellation. The editor remains usable offline with local files.
+Each module exposes its public API through `index.ts`. React hooks own interactions and subscriptions. Zustand holds shared client state. TanStack Query caches metadata, deduplicates requests and coordinates mutations. One job at a time owns progress and cancellation.
 
-The design system uses `@emotion/styled`, a typed Emotion theme, Inter Variable, Lucide icons and polished color utilities. Spacing, typography, control sizing, artwork, palettes, elevation and motion are defined in `src/renderer/shared/theme`. The theme honors reduced motion.
+The [Emotion theme](src/renderer/shared/theme) defines typography, spacing, colors and motion, including reduced-motion preferences. The UI uses Inter Variable, Lucide icons and polished color utilities. See [AGENTS.md](AGENTS.md) for coding conventions and verification steps.
 
 ## Desktop builds
 
+Run `npm run package:dir` for an unpacked app or `npm run package` for distributable files in `release/`. Neither command publishes a release.
+
 | Platform | Output |
 | --- | --- |
-| macOS Apple Silicon and Intel | App bundle, DMG and ZIP |
+| macOS, Apple Silicon and Intel | App bundle, DMG and ZIP |
 | Windows x64 | NSIS installer |
 | Linux x64 | AppImage and tar.gz |
 
-The GitHub Actions workflow checks ESLint, runs tests, builds on native runners, checks the packaged audio round trip and uploads artifacts. Cross-target packaging requires the matching tools, for example `npm run tools -- win32 x64` before `./node_modules/.bin/electron-builder --win nsis zip --x64 --publish never`. Use a native runner to verify each release. The tool manifest also includes Linux ARM64.
+The [GitHub Actions workflow](.github/workflows/build.yml) runs lint and tests, builds on native runners, verifies an audio round trip in the packaged app and uploads build artifacts.
 
-Mac artifacts use ad-hoc signing. Windows artifacts are unsigned. Public distribution requires a separate signing and release process. Review the licenses and source distribution obligations for the particular FFmpeg, yt-dlp, Electron, font and dependency builds before redistribution. The FFmpeg license and build README for each target ship alongside the executables. No publisher credentials or automatic release steps are configured.
+For cross-platform packaging, download the target tools first. For example, run `npm run tools -- win32 x64` before `./node_modules/.bin/electron-builder --win nsis zip --x64 --publish never`. Verify each build on its target platform. The tool manifest also includes Linux ARM64.
+
+macOS builds use ad hoc signing. Windows builds are unsigned. Public distribution requires a separate signing and release process. The FFmpeg license and build README for each target ship alongside the executables. Review the licenses and source distribution obligations for the bundled tools, fonts and dependencies before redistribution.
