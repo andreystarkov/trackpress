@@ -1,0 +1,142 @@
+export const px = (value: number) => `${value}px`
+
+export const artwork = {
+  markSize: 32,
+  sleeveWidth: px(230),
+  paper: '#ffffff',
+  ice: '#b7f4ff',
+  aqua: '#57dcff',
+  sky: '#37a0ff',
+  electric: '#285dff',
+  cobalt: '#143fe2',
+  indigo: '#131b9f',
+  midnight: '#061653',
+  slate: '#505667',
+  reflection: '#d3e2ff',
+  groove: '#979eb0',
+  lead: '#2a2d37',
+  vinyl: '#101116',
+  black: '#02030a',
+  motion: {
+    sleeve: 'rotate(-3deg) translateX(-3px)',
+    disc: 'translateX(10px) rotate(25deg)',
+  },
+} as const
+
+export const colors = {
+  light: {
+    canvas: '#f4f6fa',
+    surface: '#ffffff',
+    subtle: '#f7f8fb',
+    raised: '#ffffff',
+    hover: '#edf1f8',
+    selected: '#e8efff',
+    text: '#172038',
+    secondary: '#495976',
+    muted: '#606b82',
+    disabled: '#97a1b4',
+    border: '#d8deea',
+    divider: '#e6eaf1',
+    accent: '#245ae8',
+    accentHover: '#184bd1',
+    accentActive: '#173eab',
+    onAccent: '#ffffff',
+    danger: '#c53545',
+    success: '#0a7b59',
+    warning: '#9e5807',
+  },
+  dark: {
+    canvas: '#11151e',
+    surface: '#191f2c',
+    subtle: '#202736',
+    raised: '#222b3c',
+    hover: '#293348',
+    selected: '#23385f',
+    text: '#f1f5ff',
+    secondary: '#bfcae0',
+    muted: '#9eaec8',
+    disabled: '#74819a',
+    border: '#39465c',
+    divider: '#2c374b',
+    accent: '#80a6ff',
+    accentHover: '#98b7ff',
+    accentActive: '#6897fd',
+    onAccent: '#0b1936',
+    danger: '#ff8b98',
+    success: '#5edab0',
+    warning: '#ffbf76',
+  },
+} as const
+
+export const font = {
+  family: '"Inter Variable", Inter, system-ui, -apple-system, "Segoe UI", sans-serif',
+  mono: 'ui-monospace, "SFMono-Regular", Consolas, monospace',
+  size: {
+    xs: px(11),
+    sm: px(12),
+    md: px(13),
+    lg: px(15),
+    xl: px(18),
+    xxl: px(24),
+    display: px(30),
+  },
+  weight: {
+    regular: 400,
+    medium: 500,
+    semibold: 600,
+    bold: 700,
+  },
+  line: { tight: 1.2, normal: 1.45, relaxed: 1.6 },
+  tracking: {
+    display: '-0.04em',
+    heading: '-0.025em',
+    body: '-0.01em',
+    normal: 'normal',
+  },
+} as const
+
+export const control = {
+  sm: {
+    height: px(30),
+    inset: px(10),
+    gap: px(6),
+    icon: px(15),
+    fontSize: font.size.sm,
+  },
+  md: {
+    height: px(36),
+    inset: px(13),
+    gap: px(8),
+    icon: px(16),
+    fontSize: font.size.md,
+  },
+  lg: {
+    height: px(42),
+    inset: px(17),
+    gap: px(9),
+    icon: px(18),
+    fontSize: font.size.lg,
+  },
+} as const
+
+export const geometry = {
+  radius: {
+    sm: px(6),
+    md: px(9),
+    lg: px(14),
+    xl: px(20),
+    round: px(999),
+  },
+  border: { thin: px(1), thick: px(2) },
+  breakpoint: { sm: px(680), md: px(900), lg: px(1180) },
+  opacity: { disabled: 0.48, translucent: 0.72 },
+  motion: {
+    reduced: '0.01ms',
+    fast: '120ms',
+    normal: '180ms',
+    slow: '350ms',
+    ease: 'cubic-bezier(0.23, 1, 0.32, 1)',
+    spring: 'cubic-bezier(0.2, 0.9, 0.3, 1.15)',
+    press: px(1),
+  },
+} as const
