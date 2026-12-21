@@ -1,0 +1,9 @@
+{
+  "printWidth": 100,
+  "singleAttributePerLine": true,
+  "objectWrap": "preserve",
+  "singleQuote": true,
+  "semi": false,
+  "trailingComma": "all",
+  "arrowParens": "always"
+}
