@@ -134,8 +134,17 @@ macOS builds use ad hoc signing. Windows builds are unsigned. The FFmpeg license
 
 ### Cut a release
 
-1. Update the version with `npm version <version> --no-git-tag-version` and merge the version change into `main`. Use a stable version such as `2.0.0` or a prerelease such as `2.0.0-beta.2` or `2.0.0-rc.1`.
-2. Tag the version commit with `git tag -a v<version> <commit> -m "Trackpress v<version>"`, then push that tag with `git push origin v<version>`.
-3. Check the [release workflow](.github/workflows/release.yml). It publishes stable releases after all four verified builds and their checksums are attached. Beta and RC tags create draft prereleases for review. Publish a reviewed draft from the Releases page.
+Run one command on a clean `main` that includes the latest `origin/main`. Review local commits first. The command updates both package files, commits the version, creates an annotated tag and pushes **all pending main commits and the tag** atomically.
+
+| Command | Example |
+| --- | --- |
+| `npm run release:patch` | `2.0.0-beta.1` → `2.0.0` or `2.0.0` → `2.0.1` |
+| `npm run release:minor` | `2.0.0` → `2.1.0` |
+| `npm run release:major` | `2.0.0` → `3.0.0` |
+| `npm run release:beta` | `2.0.0` → `2.0.1-beta.1` → `2.0.1-beta.2` |
+
+Follow [Release Trackpress](https://github.com/andreystarkov/trackpress/actions/workflows/release.yml). Stable versions publish automatically after all four builds pass and the packages and checksums are attached. Beta and RC tags create draft prereleases for review.
+
+If the push fails, inspect the local commit and tag before retrying the same push. Run `npm run test:release` to test the release commands against temporary local repositories.
 
 On failure, rerun the workflow for the same tag. It can replace files on an existing draft. For a fix after publication, cut a new version.

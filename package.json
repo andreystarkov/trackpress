@@ -22,7 +22,12 @@
     "check": "npm run typecheck && npm test",
     "lint": "eslint",
     "lint:fix": "eslint --fix",
-    "test:lint": "node --test eslint/config.test.mjs eslint/exports.test.mjs"
+    "test:lint": "node --test eslint/config.test.mjs eslint/exports.test.mjs",
+    "release:patch": "node scripts/cut-release.mjs patch",
+    "release:minor": "node scripts/cut-release.mjs minor",
+    "release:major": "node scripts/cut-release.mjs major",
+    "release:beta": "node scripts/cut-release.mjs beta",
+    "test:release": "node --test scripts/cut-release.test.mjs"
   },
   "dependencies": {
     "axios": "^1.13.5"
