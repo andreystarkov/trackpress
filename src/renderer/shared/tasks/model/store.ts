@@ -10,10 +10,9 @@ export const useTasks = create<TaskState>()((set) => ({
 
   notify: (notice) => set({ notice }),
 
-  start: (label, mode) =>
+  start: (label) =>
     set({
       job: {
-        mode,
         label,
         detail: '',
         index: 0,

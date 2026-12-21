@@ -1,46 +1,47 @@
-import { useState, type ChangeEvent, type FormEvent } from 'react'
+import { useState, type ChangeEvent, type FormEvent, type KeyboardEvent } from 'react'
 
-import { useLibrary } from '@/entities/library'
-import { desktop } from '@/shared/api'
-import { t } from '@/shared/i18n'
-import { useBusy, useTask } from '@/shared/tasks'
+import { useTasks } from '@/shared/tasks'
+
+import { useDownloads } from '../model/downloads'
+import { downloadLinks } from '../model/links'
 
 export function useDownload(onSubmit?: () => void) {
   const [link, setLink] = useState('')
-  const isBusy = useBusy()
-  const url = link.trim()
-  const canSubmit = !isBusy && url.length > 0
+  const enqueue = useDownloads((state) => state.enqueue)
+  const links = downloadLinks(link)
+  const count = links.length
+  const rows = Math.min(4, link.split('\n').length)
 
-  const download = useTask(
-    t.downloading,
-    async (_, url: string) => {
-      const track = await desktop.download(url)
-      useLibrary.getState().append([track], 'preserve')
-      setLink('')
-    },
-    'background',
-  )
-
-  function handleChange(event: ChangeEvent<HTMLInputElement>) {
+  function handleChange(event: ChangeEvent<HTMLTextAreaElement>) {
     setLink(event.target.value)
+  }
+
+  function handleKeyDown(event: KeyboardEvent<HTMLTextAreaElement>) {
+    if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) {
+      event.preventDefault()
+      event.currentTarget.form?.requestSubmit()
+    }
   }
 
   function handleSubmit(event: FormEvent) {
     event.preventDefault()
 
-    if (!canSubmit) {
+    if (!count) {
       return
     }
 
-    void download(url)
+    useTasks.getState().notify(null)
+    enqueue(links)
+    setLink('')
     onSubmit?.()
   }
 
   return {
     link,
-    isBusy,
-    canSubmit,
+    count,
+    rows,
     handleChange,
+    handleKeyDown,
     handleSubmit,
   }
 }

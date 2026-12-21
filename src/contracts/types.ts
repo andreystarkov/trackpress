@@ -30,6 +30,7 @@ export type Progress = { fraction: number; job: string }
 export type ImportResult = { tracks: Track[]; errors: string[] }
 export type Donor = RemoteMetadata & { name: string }
 export type Platform = 'mac' | 'windows' | 'linux'
+export type DownloadRequest = { id: string; link: string }
 export type Desktop = {
   language: Language
   platform: Platform
@@ -37,7 +38,9 @@ export type Desktop = {
   drop: (files: File[]) => Promise<ImportResult | string>
   chooseCover: () => Promise<string | null>
   chooseDonors: () => Promise<Donor[]>
-  download: (link: string) => Promise<Track>
+  download: (request: DownloadRequest) => Promise<Track>
+  cancelDownload: (id: string) => void
+  onDownloadProgress: (handle: (progress: Progress) => void) => () => void
   lookup: (link: string) => Promise<RemoteMetadata>
   chooseFolder: () => Promise<boolean>
   exportTrack: (request: ExportRequest) => Promise<Output>

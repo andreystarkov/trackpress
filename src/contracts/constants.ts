@@ -29,3 +29,4 @@ export const audioExtensions = [
 ]
 export const coverExtensions = ['jpg', 'jpeg', 'png', 'webp', 'tif', 'tiff', 'bmp', 'heic']
 export const extensionPattern = new RegExp(`(?:[.](${audioExtensions.join('|')})\\s*)+$`, 'i')
+export const downloadLimit = 2

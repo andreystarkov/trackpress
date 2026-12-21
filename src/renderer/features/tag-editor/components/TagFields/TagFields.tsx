@@ -36,7 +36,7 @@ function CoverPreview({ cover }: { cover: string | null | undefined }) {
 
 export function TagFields() {
   const state = useTagFields()
-  const { fields, editingLocked, change, beginEdit } = state
+  const { fields, change, beginEdit } = state
   const { cover, coverLabel, busy, clearCover, chooseCover } = state
 
   return (
@@ -64,7 +64,7 @@ export function TagFields() {
               iconOnly
               aria-label={t.deleteCover}
               title={t.deleteCover}
-              disabled={editingLocked}
+              disabled={busy}
               onClick={clearCover}
             >
               <Trash2 />
@@ -78,7 +78,7 @@ export function TagFields() {
             {t[key]}
             {key === 'comment' ? (
               <Comment
-                disabled={editingLocked}
+                disabled={busy}
                 value={value}
                 placeholder={placeholder}
                 rows={2}
@@ -87,7 +87,7 @@ export function TagFields() {
             ) : (
               <TextInput
                 name={key}
-                disabled={editingLocked}
+                disabled={busy}
                 value={value}
                 placeholder={placeholder}
                 onChange={change(key)}

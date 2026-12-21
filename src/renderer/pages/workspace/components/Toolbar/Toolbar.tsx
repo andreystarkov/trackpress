@@ -76,7 +76,6 @@ export function Toolbar(props: ToolbarProps) {
               iconOnly
               title={t.addLink}
               aria-label={t.addLink}
-              disabled={props.busy}
               onClick={open}
             >
               <CloudDownload />
@@ -95,7 +94,6 @@ export function Toolbar(props: ToolbarProps) {
       {dialog && (
         <Modal
           title={t.fromSoundCloud}
-          locked={props.busy}
           onClose={close}
         >
           <DownloadForm onSubmit={close} />

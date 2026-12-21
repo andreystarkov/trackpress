@@ -8,7 +8,7 @@ import { useQueueRemoval } from './useQueueRemoval'
 import { useQueueReorder } from './useQueueReorder'
 
 export function useQueue() {
-  const editingLocked = useBusy('editing')
+  const editingLocked = useBusy()
   const order = useLibrary((state) => state.order)
   const ids = useLibrary((state) => state.selected)
   const selected = useMemo(() => new Set(ids), [ids])

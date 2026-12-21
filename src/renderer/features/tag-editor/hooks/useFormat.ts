@@ -6,7 +6,7 @@ import { formatDetails } from '../model/utils'
 
 export function useFormat() {
   const tracks = useSelection()
-  const busy = useBusy('editing')
+  const busy = useBusy()
   const ids = useLibrary((state) => state.selected)
   const edit = useLibrary((state) => state.edit)
 

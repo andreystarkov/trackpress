@@ -1,3 +1,3 @@
-export { DownloadForm, Welcome } from './components'
+export { DownloadForm, DownloadQueue, Welcome } from './components'
 export type { WelcomeProps } from './components'
-export { useDownload, useIntake } from './hooks'
+export { useDownload, useDownloadQueue, useIntake } from './hooks'

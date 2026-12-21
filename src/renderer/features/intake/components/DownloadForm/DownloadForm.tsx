@@ -1,13 +1,13 @@
 import { CloudDownload, Download } from 'lucide-react'
 
 import { t } from '@/shared/i18n'
-import { Button, TextInput } from '@/shared/ui'
+import { Button } from '@/shared/ui'
 
 import { useDownload } from '../../hooks'
 import { Form, Input } from './DownloadFormStyles'
 
 export function DownloadForm({ onSubmit }: { onSubmit?: () => void }) {
-  const { link, isBusy, canSubmit, handleChange, handleSubmit } = useDownload(onSubmit)
+  const { link, rows, count, handleChange, handleKeyDown, handleSubmit } = useDownload(onSubmit)
 
   return (
     <Form
@@ -16,24 +16,25 @@ export function DownloadForm({ onSubmit }: { onSubmit?: () => void }) {
     >
       <Input>
         <CloudDownload />
-        <TextInput
-          controlSize="lg"
+        <textarea
+          rows={rows}
           aria-label={t.pasteAudio}
-          placeholder={t.pasteAudio}
+          placeholder={t.pasteMany}
           value={link}
           spellCheck={false}
           autoComplete="off"
-          disabled={isBusy}
+          onKeyDown={handleKeyDown}
           onChange={handleChange}
         />
       </Input>
       <Button
         size="lg"
         type="submit"
-        disabled={!canSubmit}
+        disabled={!count}
       >
         <Download />
         {t.download}
+        {count > 1 && ` (${count})`}
       </Button>
     </Form>
   )

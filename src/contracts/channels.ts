@@ -4,6 +4,8 @@ export const channels = {
   chooseCover: 'tags:cover',
   chooseDonors: 'tags:donors',
   download: 'intake:download',
+  cancelDownload: 'intake:cancel-download',
+  onDownloadProgress: 'intake:download-progress',
   lookup: 'tags:lookup',
   chooseFolder: 'output:folder',
   exportTrack: 'output:export',

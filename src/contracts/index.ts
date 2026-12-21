@@ -1,10 +1,11 @@
-export { audioExtensions, coverExtensions } from './constants'
+export { audioExtensions, coverExtensions, downloadLimit } from './constants'
 export { cleanTag } from './tags'
 export type {
   Appearance,
   AudioInfo,
   Desktop,
   Donor,
+  DownloadRequest,
   ExportRequest,
   Format,
   ImportResult,

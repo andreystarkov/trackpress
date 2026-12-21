@@ -133,7 +133,7 @@ async function test(app) {
         globalThis.lastDrag = item.files
       }
     },
-    [[source], [output], [output]],
+    [[source], [output], [output], [output]],
   )
   const cdp = await page.context().newCDPSession(page)
   const data = { items: [], files: [wave, mp3], dragOperationsMask: 1 }
@@ -242,8 +242,14 @@ async function test(app) {
     ipcMain.removeHandler('intake:download')
     ipcMain.handle(
       'intake:download',
-      () =>
+      (_event, { link }) =>
         new Promise((resolve) => {
+          if (link.endsWith('second')) {
+            resolve({ ok: false, cancelled: false, message: 'Test network error' })
+
+            return
+          }
+
           globalThis.finishDownload = () =>
             resolve({
               ok: true,
@@ -263,9 +269,22 @@ async function test(app) {
   })
   await press(phrase('Add from SoundCloud', 'Добавить из SoundCloud'))
   const link = textbox(phrase('Paste a SoundCloud track link', 'Ссылка на трек SoundCloud'))
-  await link.fill('https://soundcloud.com/artist/track')
+  await link.fill('https://soundcloud.com/artist/track\nhttps://soundcloud.com/artist/second')
   await link.press('Enter')
-  await page.getByRole('status').waitFor()
+  const downloads = page.getByRole('list', { name: phrase('Downloads', 'Загрузки') })
+  await downloads.getByText('Test network error').waitFor()
+  await press(phrase('Close', 'Закрыть'), downloads)
+  await rows.first().press('Enter')
+  await press(phrase('Export selection (1)', 'Только выбранные (1)'))
+  await page.getByRole('progressbar', { name: 'artist / track' }).waitFor()
+  await page.waitForFunction(() =>
+    document
+      .querySelector('footer [draggable=true]')
+      ?.getAttribute('title')
+      ?.includes('Meditation'),
+  )
+  assert.equal((await readdir(output)).length, 4)
+  assert.equal(await downloads.isVisible(), true)
   assert.equal(await title.isEnabled(), true)
   await rows.nth(1).press('Enter')
   assert.equal(await rows.nth(1).getAttribute('aria-selected'), 'true')
@@ -273,9 +292,10 @@ async function test(app) {
   assert.equal(await rows.first().getAttribute('aria-selected'), 'true')
   await press('MP3')
   assert.equal(await getButton('MP3').getAttribute('aria-pressed'), 'true')
-  assert.equal(await getButton(all).isDisabled(), true)
+  assert.equal(await getButton(all).isEnabled(), true)
   await rows.first().press('Delete')
-  assert.equal(await dialog.count(), 0)
+  await press(phrase('Cancel', 'Отмена'), dialog)
+  await dialog.waitFor({ state: 'hidden' })
   await title.fill('Still editing')
   await app.evaluate(() => globalThis.finishDownload())
   await rows.nth(2).waitFor()
@@ -310,7 +330,7 @@ try {
   })
   await test(app)
   console.log(
-    'UI workflow passed. File drop, batch editing, donor artwork, validation, export, drag scope, link handling, theme and removal verified.',
+    'UI workflow passed. Editing, history, reorder, preview, export, queued downloads, focus, theme and removal verified.',
   )
 } finally {
   await app?.close()

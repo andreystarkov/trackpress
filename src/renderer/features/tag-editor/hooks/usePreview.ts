@@ -14,7 +14,7 @@ export function usePreview() {
     order.reduce((sum, id) => sum + tracks[id].duration, 0),
   )
   const select = useLibrary((state) => state.select)
-  const locked = useBusy('editing')
+  const locked = useBusy()
 
   function open() {
     setExpanded(true)

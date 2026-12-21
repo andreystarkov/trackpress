@@ -12,7 +12,13 @@ import {
   type OpenDialogOptions,
 } from 'electron'
 
-import { coverExtensions, type Donor, type ExportRequest } from '@contracts'
+import {
+  coverExtensions,
+  downloadLimit,
+  type Donor,
+  type DownloadRequest,
+  type ExportRequest,
+} from '@contracts'
 
 import { channels, type Reply } from '../contracts/channels'
 import { inspectAudio, prepareCover } from './audio'
@@ -38,24 +44,75 @@ function validList(value: unknown): value is string[] {
   return true
 }
 
-function progressReporter(event: IpcMainInvokeEvent, channel: string, isActive: () => boolean) {
+function progressReporter(
+  event: IpcMainInvokeEvent,
+  channel: string,
+  id: string,
+  isActive: () => boolean,
+) {
   return (fraction: number) => {
     if (!isActive() || !Number.isFinite(fraction)) {
       return
     }
 
-    event.sender.send(channels.onProgress, {
+    event.sender.send(id ? channels.onDownloadProgress : channels.onProgress, {
       fraction: Math.min(1, Math.max(0, fraction)),
-      job: channel,
+      job: id || channel,
     })
+  }
+}
+
+function jobId(channel: string, payload: unknown) {
+  if (channel !== channels.download) {
+    return ''
+  }
+
+  if (!payload || typeof payload !== 'object' || !('id' in payload) || !('link' in payload)) {
+    return null
+  }
+
+  const { id, link } = payload
+
+  return typeof id === 'string' && id.length > 0 && id.length <= 64 && typeof link === 'string'
+    ? id
+    : null
+}
+
+function createJobs() {
+  const active = new Map<string, { controller: AbortController; pending: Promise<unknown> }>()
+
+  function busy(id: string) {
+    const downloads = active.size - Number(active.has(''))
+
+    return active.has(id) || (id !== '' && downloads >= downloadLimit)
+  }
+
+  function abort(id: string) {
+    active.get(id)?.controller.abort()
+  }
+
+  async function drain() {
+    const jobs = [...active.values()]
+
+    for (const { controller } of jobs) {
+      controller.abort()
+    }
+
+    await Promise.allSettled(jobs.map(({ pending }) => pending))
+  }
+
+  return {
+    active,
+    busy,
+    abort,
+    drain,
   }
 }
 
 function createSession(win: BrowserWindow) {
   const handlers: string[] = []
   const listeners = new Map<string, (event: IpcMainEvent, payload: unknown) => void>()
-  let active: AbortController | undefined
-  let pending: Promise<unknown> | undefined
+  const jobs = createJobs()
   let closing = false
 
   function valid(event: IpcMainInvokeEvent | IpcMainEvent) {
@@ -71,35 +128,39 @@ function createSession(win: BrowserWindow) {
   function handle<T, R>(channel: string, run: Action<T, R>) {
     handlers.push(channel)
     ipcMain.handle(channel, async (event, payload: T): Promise<Reply<R>> => {
-      if (!valid(event)) {
+      const id = jobId(channel, payload)
+
+      if (!valid(event) || id === null) {
         return { ok: false, message: message('invalid'), cancelled: false }
       }
 
-      if (active) {
+      if (jobs.busy(id)) {
         return { ok: false, message: message('busy'), cancelled: false }
       }
 
       const controller = new AbortController()
-      active = controller
 
       const report = progressReporter(
         event,
         channel,
-        () => controller === active && !controller.signal.aborted && valid(event),
+        id,
+        () =>
+          controller === jobs.active.get(id)?.controller &&
+          !controller.signal.aborted &&
+          valid(event),
       )
 
       try {
-        const result = run(payload, controller.signal, report)
-        pending = result
+        const pending = run(payload, controller.signal, report)
+        jobs.active.set(id, { controller, pending })
 
-        return { ok: true, value: await result }
+        return { ok: true, value: await pending }
       } catch (error) {
         const cancelled = controller.signal.aborted
 
         return { ok: false, message: cancelled ? message('cancelled') : describe(error), cancelled }
       } finally {
-        active = undefined
-        pending = undefined
+        jobs.active.delete(id)
       }
     })
   }
@@ -114,14 +175,18 @@ function createSession(win: BrowserWindow) {
     listeners.set(channel, handler)
   }
 
-  listen(channels.cancel, () => active?.abort())
+  listen(channels.cancel, () => jobs.abort(''))
+  listen(channels.cancelDownload, (id) => {
+    if (typeof id === 'string' && id) {
+      jobs.abort(id)
+    }
+  })
 
   async function dispose() {
     closing = true
     handlers.forEach((channel) => ipcMain.removeHandler(channel))
     listeners.forEach((handler, channel) => ipcMain.off(channel, handler))
-    active?.abort()
-    await pending?.catch(() => undefined)
+    await jobs.drain()
   }
 
   return { handle, listen, dispose }
@@ -218,7 +283,7 @@ export function attachWorkspace(win: BrowserWindow) {
 
     return data
   })
-  handle(channels.download, async (link: string, signal, report) =>
+  handle(channels.download, async ({ link }: DownloadRequest, signal, report) =>
     workspace.download(link, signal, report),
   )
   handle(channels.remove, async (ids) => {

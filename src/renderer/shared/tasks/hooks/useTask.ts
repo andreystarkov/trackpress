@@ -4,7 +4,7 @@ import { desktop } from '@/shared/api'
 import { t } from '@/shared/i18n'
 
 import { useTasks } from '../model/store'
-import type { TaskContext, TaskMode } from '../model/types'
+import type { TaskContext } from '../model/types'
 
 function cancelled() {
   return !!useTasks.getState().job?.stopping
@@ -13,7 +13,6 @@ function cancelled() {
 export function useTask<Args extends unknown[]>(
   label: string,
   action: (context: TaskContext, ...args: Args) => Promise<void>,
-  mode: TaskMode = 'exclusive',
 ) {
   const { mutateAsync } = useMutation({
     mutationFn: async (args: Args) => {
@@ -35,7 +34,7 @@ export function useTask<Args extends unknown[]>(
       return false
     }
 
-    state.start(label, mode)
+    state.start(label)
     const unsubscribe = desktop.onProgress(({ fraction }) => state.progress(fraction))
 
     try {

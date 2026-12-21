@@ -61,7 +61,7 @@ For SoundCloud downloads and imports, Trackpress reads `Artist - Title` and `Ser
 
 Use one source for the whole selection or one per track in queue order. Paste multiple links one per line and check the matches before applying. Comments and fields missing from the source stay unchanged.
 
-You can also download individual SoundCloud tracks you have permission to use. While a download runs, you can select other tracks, edit their tags, clear artwork and change output formats. The downloaded track joins the queue without changing your selection. File operations, imports, exports and additional downloads are disabled until the download finishes. Removing a downloaded track or closing the app clears its temporary audio file.
+Paste one or more SoundCloud track links you have permission to download. Press Enter to start or Shift + Enter for another line. Trackpress downloads up to two tracks at once while you edit, add files or export. The **Downloads** panel shows individual progress, cancellation and retry controls. Finished tracks join the queue in link order without changing your selection. A failed link does not hold up the others. Retrying puts it at the end. Removing a downloaded track or closing the app clears its temporary audio file.
 
 ### Export quality
 
@@ -148,7 +148,7 @@ import { DownloadForm, useDownload } from 'feature/intake'
 
 Component folders and hook directories expose their public names through `index.ts`. Each feature re-exports them from its own `index.ts`. Keep these files limited to named re-exports. Inside a feature, use relative imports to avoid cycles.
 
-React hooks own interactions and subscriptions. Zustand holds shared client state. TanStack Query caches metadata, deduplicates requests and coordinates mutations. One job at a time owns progress and cancellation.
+React hooks own interactions and subscriptions. Zustand holds shared client state. TanStack Query caches metadata, deduplicates requests and coordinates mutations. One foreground job owns file operations. Background SoundCloud downloads use separate progress and cancellation IDs.
 
 The [Emotion theme](src/renderer/shared/theme) defines typography, spacing, colors and motion, including reduced-motion preferences. The UI uses Inter Variable, Lucide icons and polished color utilities. See [AGENTS.md](AGENTS.md) for coding conventions and verification steps.
 

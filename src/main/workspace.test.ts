@@ -209,6 +209,59 @@ describe('workspace IPC', () => {
     }
   })
 
+  it('isolates downloads, their progress and cancellation from file operations', async () => {
+    const { event, invoke, dispose } = attach()
+    const link = 'https://soundcloud.com/artist/'
+    mocks.show.mockImplementation(() => new Promise(() => {}))
+    mocks.download.mockImplementation(
+      (
+        _url,
+        _folder,
+        { signal, onProgress }: { signal: AbortSignal; onProgress: (progress: number) => void },
+      ) => {
+        onProgress(0.25)
+
+        return new Promise((_resolve, reject) => {
+          signal.addEventListener('abort', () => reject(new Error('Cancelled')))
+        })
+      },
+    )
+
+    try {
+      const request = (id: string) => invoke(channels.download, { id, link: link + id })
+      const first = request('one')
+      const second = request('two')
+      const choosing = invoke(channels.chooseTracks)
+      await vi.waitFor(() => expect(mocks.download).toHaveBeenCalledTimes(2))
+      expect(await request('three')).toMatchObject({ ok: false, message: message('busy') })
+      expect(event.sender.send).toHaveBeenCalledWith(channels.onDownloadProgress, {
+        fraction: 0.25,
+        job: 'two',
+      })
+      mocks.listeners.get(channels.cancelDownload)!(event, 'one')
+      expect(await first).toMatchObject({ ok: false, cancelled: true })
+      expect(await invoke(channels.chooseCover)).toMatchObject({
+        ok: false,
+        message: message('busy'),
+      })
+      mocks.listeners.get(channels.cancel)!(event)
+      expect(await choosing).toMatchObject({ ok: false, cancelled: true })
+      expect(await request('two')).toMatchObject({ ok: false, message: message('busy') })
+      await dispose()
+      expect(await second).toMatchObject({ ok: false, cancelled: true })
+    } finally {
+      await dispose()
+    }
+  })
+
+  it('reserves the canonical URL before a download starts', async () => {
+    const url = 'https://soundcloud.com/artist/song'
+    const download = (link: string) => workspace.download(link, controller.signal, () => {})
+    const results = await Promise.allSettled([download(url), download(`${url}?utm_source=test`)])
+    expect(results.map(({ status }) => status)).toEqual(['fulfilled', 'rejected'])
+    expect(mocks.download).toHaveBeenCalledOnce()
+  })
+
   it('cancels a waiting picker, unlocks the next action and drains pending IPC on close', async () => {
     const { event, invoke, dispose } = attach()
     mocks.show.mockImplementation(() => new Promise(() => {}))

@@ -75,6 +75,7 @@ export async function localFile(path: string) {
 export class Workspace {
   private readonly sources = new Map<string, Source>()
   private readonly queued = new Set<string>()
+  private readonly downloading = new Set<string>()
   private readonly outputs = new Map<string, { path: string; source: string }>()
   private readonly temporary = new Set<string>()
   private folder?: string
@@ -143,10 +144,20 @@ export class Workspace {
     const url = parseLink(link, true)
     const key = url.origin + url.pathname
 
-    if (this.queued.has(key)) {
+    if (this.queued.has(key) || this.downloading.has(key)) {
       throw new Error(message('duplicate'))
     }
 
+    this.downloading.add(key)
+
+    try {
+      return await this.downloadFile(link, key, signal, progress)
+    } finally {
+      this.downloading.delete(key)
+    }
+  }
+
+  private async downloadFile(link: string, key: string, signal: AbortSignal, progress: Progress) {
     const folder = await mkdtemp(join(app.getPath('temp'), 'preparator-'))
     this.temporary.add(folder)
 

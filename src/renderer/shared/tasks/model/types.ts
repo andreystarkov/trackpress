@@ -4,10 +4,8 @@ export type TaskContext = {
   step: (index: number, total: number, detail?: string) => void
   notify: (notice: Notice) => void
 }
-export type TaskMode = 'exclusive' | 'background'
 export type TaskState = {
   job: {
-    mode: TaskMode
     label: string
     detail: string
     index: number
@@ -17,7 +15,7 @@ export type TaskState = {
   } | null
   notice: Notice | null
   notify: (notice: Notice | null) => void
-  start: (label: string, mode: TaskMode) => void
+  start: (label: string) => void
   progress: (value: number) => void
   stop: () => void
   end: () => void

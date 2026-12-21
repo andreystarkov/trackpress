@@ -41,7 +41,7 @@ function historyShortcut(event: KeyboardEvent) {
 }
 
 export function useHistory() {
-  const locked = useBusy('editing')
+  const locked = useBusy()
   const undo = useLibrary((state) => state.undo)
   const redo = useLibrary((state) => state.redo)
   const canUndo = useLibrary((state) => state.past.length > 0)

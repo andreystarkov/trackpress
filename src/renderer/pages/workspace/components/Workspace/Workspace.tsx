@@ -2,7 +2,7 @@ import { Upload } from 'lucide-react'
 
 import { t } from '@/shared/i18n'
 import { ExportBar } from 'feature/export'
-import { Welcome } from 'feature/intake'
+import { DownloadQueue, Welcome } from 'feature/intake'
 import { Queue } from 'feature/queue'
 
 import { Editor } from '../Editor'
@@ -34,6 +34,7 @@ export function Workspace(props: ThemeProps) {
           dragging={dragging}
         />
       )}
+      <DownloadQueue />
       <StatusLine />
       {loaded && <ExportBar />}
       {dragging && loaded && (
